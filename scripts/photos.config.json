@@ -1,4 +1,7 @@
 {
+  "defaults": {
+    "enhance": false
+  },
   "photos": {
     "coffret-bordeaux": {
       "logo": "none"

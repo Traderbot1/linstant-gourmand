@@ -3,7 +3,8 @@
 //   npm run photos              → traite tout ce qui est dans photos/ (le nom du fichier = le nom de la photo)
 //   npm run photos -- nom1 nom2 → ne traite que ces photos
 //
-// Pour chaque photo : légère mise en valeur (contraste, couleurs, netteté), puis ajout du logo
+// Pour chaque photo : mise en valeur optionnelle (`enhance`, désactivée par défaut : les photos sont
+// retouchées en amont), puis ajout du logo
 // L'instant Gourmand en bas de l'image — en bordeaux sur fond clair, en crème sur fond sombre.
 // Réglages par photo (logo déjà présent, position du logo) : scripts/photos.config.json
 import { mkdir, readdir, readFile } from 'node:fs/promises';
@@ -37,7 +38,7 @@ function logoOverlay(width, color, shadow, plate) {
 }
 
 async function render(file, name, w) {
-  const opts = config.photos?.[name] ?? {};
+  const opts = { ...config.defaults, ...config.photos?.[name] };
   let img = sharp(join(SRC, file)).rotate().resize({ width: w, withoutEnlargement: true });
   if (opts.enhance !== false) {
     img = img

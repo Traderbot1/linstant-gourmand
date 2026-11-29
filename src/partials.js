@@ -1,7 +1,7 @@
 // Gabarits HTML partagés, injectés au build par le plugin Vite (vite.config.js).
 // Tout est rendu en HTML statique : bon pour le référencement et le chargement.
 import { existsSync, readFileSync } from 'node:fs';
-import { CATEGORIES, CONTACT, FAQ, OCCASIONS } from './js/config.js';
+import { CATEGORIES, CONTACT, FAQ, OCCASIONS, TESTIMONIALS } from './js/config.js';
 import { CREATIONS } from './js/data.js';
 import { OG_PAGES, ogImageUrl, pageUrl } from './og.js';
 
@@ -334,6 +334,21 @@ export function socialCards() {
   return `
 <a class="social-card reveal-up" href="${CONTACT.instagram}" target="_blank" rel="noopener"><span class="channel__icon">${ICONS.instagram}</span><span><small>Instagram</small><b>L’instant Gourmand</b><span>${CONTACT.instagramHandle}</span></span></a>
 <a class="social-card reveal-up" href="${CONTACT.facebook}" target="_blank" rel="noopener"><span class="channel__icon">${ICONS.facebook}</span><span><small>Facebook</small><b>L’instant Gourmand</b><span>${CONTACT.facebookHandle}</span></span></a>`;
+}
+
+// ─── Avis clients ───
+const SOURCES = { facebook: 'Facebook', whatsapp: 'WhatsApp', instagram: 'Instagram' };
+const quote = (t, big = false) => `<figure class="review${big ? ' review--featured' : ''} reveal-up">
+  <span class="review__mark" aria-hidden="true">“</span>
+  <blockquote><p>${t.text}</p></blockquote>
+  <figcaption><b>${t.author}</b><span class="review__src">${ICONS[t.source] ?? ''}Avis ${SOURCES[t.source] ?? ''}</span></figcaption>
+</figure>`;
+
+// `limit` : nombre d'avis affichés (le premier « featured » en grand)
+export function testimonials(limit) {
+  const list = [...TESTIMONIALS.filter((t) => t.featured), ...TESTIMONIALS.filter((t) => !t.featured)];
+  const n = Number(limit) || list.length;
+  return `<div class="reviews">${list.slice(0, n).map((t, i) => quote(t, i === 0)).join('')}</div>`;
 }
 
 // Badge rotatif « Fait main · Sur commande » (affiché à plusieurs endroits du site)

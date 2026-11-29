@@ -104,3 +104,23 @@ export const FAQ = [
     a: 'Oui : cadeaux clients, événements internes (séminaires, brunchs, lancements presse) et cadeaux de fin d’année. Coffrets personnalisables avec votre logo, commandes groupées, facturation pro : contactez-nous pour un projet sur-mesure.',
   },
 ];
+
+// Avis clients (textes fidèles aux messages reçus ; noms abrégés pour la discrétion).
+// `featured` : affiché en grand. `source` : facebook | whatsapp | instagram.
+export const TESTIMONIALS = [
+  {
+    text: 'Je voulais vous remercier pour le gâteau ! On a beaucoup aimé le mélange du chocolat et de la framboise, vraiment réussi. Le gâteau est gourmand et pas trop sucré. La texture est également très agréable. Une belle découverte que je recommande sans hésiter !',
+    author: 'Une cliente',
+    source: 'whatsapp',
+    featured: true,
+  },
+  { text: 'Meilleurs gâteaux à Paris. Luxe, délice et gourmandise. Merci beaucoup. Je recommande sans hésitation !', author: 'Wassim C.', source: 'facebook' },
+  { text: 'Des produits excellents, savoureux et de grande qualité ! Un vrai régal à chaque bouchée. Je recommande vivement.', author: 'Badii B.', source: 'facebook' },
+  { text: 'Un grand merci pour ce magnifique gâteau ! Bravo pour ce superbe travail, le gâteau était aussi beau que délicieux. Encore merci pour cette belle réalisation.', author: 'Nina K.', source: 'instagram' },
+  { text: 'J’ai commandé un fraisier pour l’anniversaire d’une copine et il était frais et délicieux ! Je recommanderai à coup sûr ! Encore merci pour votre amabilité.', author: 'Wajdi B.', source: 'facebook' },
+  { text: 'C’était vraiment très bon ! Merci beaucoup, ça nous a rajouté la touche sucrée de la soirée.', author: 'Un client', source: 'whatsapp' },
+  { text: 'Merci, nos invités ont bien apprécié le salé et le gâteau, yatik saha !', author: 'Une cliente', source: 'whatsapp' },
+  { text: 'Ahla Jihen, c’est très bon, yatik sahha. Tout le monde s’est régalé.', author: 'Une cliente', source: 'whatsapp' },
+  { text: 'Les deux sont très bons. Merci. Et la citronnade comme j’aime !', author: 'Une cliente', source: 'whatsapp' },
+  { text: 'Bravo pour le salé, un délice !', author: 'Une cliente', source: 'whatsapp' },
+];
