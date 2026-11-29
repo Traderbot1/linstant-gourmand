@@ -2718,3 +2718,244 @@ button {
 .review--featured .review__src {
   color: var(--nude);
 }
+
+/* ───────── Nos parfums (page Gâteaux) ───────── */
+.flavors {
+  margin-top: clamp(90px, 12vw, 170px);
+  padding-top: clamp(60px, 8vw, 110px);
+  border-top: 1px solid rgba(76, 18, 18, 0.12);
+}
+.flavors__head {
+  max-width: 46em;
+  margin-bottom: clamp(40px, 6vw, 70px);
+}
+.flavors__head .eyebrow {
+  color: var(--cacao);
+  margin-bottom: 22px;
+}
+.flavors__head .lead {
+  margin-top: 24px;
+  opacity: 0.8;
+}
+.flavors__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+}
+.flavor {
+  padding: clamp(28px, 3vw, 40px);
+  border-radius: 999px 999px 24px 24px;
+  background: var(--creme-2);
+  box-shadow: inset 0 0 0 1px rgba(76, 18, 18, 0.08);
+}
+.flavor__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 18px auto 22px;
+  border-radius: 50%;
+  background: var(--bordeaux-900);
+  color: var(--gold-2);
+}
+.flavor__icon svg {
+  width: 30px;
+}
+.flavor__title {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 2.2vw, 2.1rem);
+  text-align: center;
+  margin: 0 0 22px;
+}
+.flavor ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+.flavor li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(76, 18, 18, 0.12);
+}
+.flavor li b {
+  font-weight: 400;
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bordeaux-700);
+}
+.flavor li span {
+  font-size: 0.94rem;
+  opacity: 0.78;
+}
+.flavors__special {
+  margin-top: clamp(28px, 4vw, 48px);
+  padding: clamp(34px, 5vw, 60px);
+  border-radius: 28px;
+  background: var(--bordeaux-900);
+  color: var(--creme);
+  text-align: center;
+}
+.flavors__special p {
+  max-width: 40em;
+  margin: 16px auto 28px;
+  opacity: 0.85;
+}
+.flavors__special .btn {
+  --bg: var(--creme);
+  --fg: var(--bordeaux-900);
+}
+.flavors__special .flavors__note {
+  margin: 26px auto 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.65;
+}
+
+/* ───────── Page Événements ───────── */
+.event-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+}
+.event-type {
+  padding: clamp(28px, 3vw, 40px);
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px rgba(76, 18, 18, 0.12);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.event-type:hover {
+  background: var(--creme-2);
+}
+.event-type__n {
+  font-family: var(--ff-display);
+  font-size: 3.2rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold);
+}
+.event-type h3 {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: 1.8rem;
+  margin: 18px 0 8px;
+}
+.event-type p {
+  margin: 0;
+  opacity: 0.75;
+}
+.event-split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(40px, 7vw, 110px);
+  align-items: center;
+}
+.event-offer {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.event-offer a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(76, 18, 18, 0.15);
+}
+.event-offer li:last-child a {
+  border-bottom: 1px solid rgba(76, 18, 18, 0.15);
+}
+.event-offer b {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+}
+.event-offer span {
+  grid-column: 1;
+  opacity: 0.72;
+}
+.event-offer .btn__arrow {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  width: 22px;
+  transition: transform 0.5s var(--ease);
+}
+.event-offer a:hover .btn__arrow {
+  transform: translateX(6px);
+}
+.event-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 26px);
+}
+.event-photo {
+  margin: 0;
+}
+.event-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.event-photo--wide {
+  grid-column: span 2;
+}
+.event-photo--wide img {
+  aspect-ratio: auto;
+  height: 100%;
+  max-height: 100%;
+}
+.event-photo figcaption {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  opacity: 0.65;
+}
+
+/* FAQ sur fond clair */
+.faq--light .faq__list {
+  border-top-color: rgba(76, 18, 18, 0.14);
+}
+.faq--light .faq__item {
+  border-bottom-color: rgba(76, 18, 18, 0.14);
+}
+.faq--light .faq__icon {
+  color: var(--gold);
+}
+.faq__a a {
+  color: inherit;
+}
+.reviews__cta {
+  margin-top: clamp(30px, 4vw, 50px);
+  text-align: center;
+}
+.reviews__cta p {
+  margin: 0 0 20px;
+  opacity: 0.75;
+}
+
+@media (max-width: 1080px) {
+  .flavors__grid,
+  .event-types {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .event-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .flavors__grid,
+  .event-types,
+  .event-gallery {
+    grid-template-columns: 1fr;
+  }
+  .event-photo--wide {
+    grid-column: auto;
+  }
+}

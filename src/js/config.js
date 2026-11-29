@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 export const CONTACT = {
   chef: 'Jihene Chaieb',
-  email: 'contact@linstantg.com',
+  email: 'contact.linstantgourmand@gmail.com',
   phone: '+33 6 59 15 00 66',
   whatsapp: '33659150066', // format international, sans + ni espaces
   instagram: 'https://www.instagram.com/l_instant_gourmand9',
@@ -17,6 +17,9 @@ export const CONTACT = {
   pickup: 'Retrait à l’atelier de La Garenne-Colombes',
   hours: 'Lundi au samedi · 9h – 19h',
   minDelayHours: 48,
+  // Délais affichés sur le site
+  delay: '48 h minimum selon la prestation',
+  delayLong: 'Gâteaux personnalisés et commandes importantes : idéalement 5 à 7 jours',
 };
 
 // Les sections du menu « Créations » : chacune a sa page /creations/<id>/.
@@ -26,7 +29,7 @@ export const CATEGORIES = [
     id: 'gateaux',
     title: 'Gâteaux',
     short: 'Anniversaires, enfants, fêtes & sur-mesure',
-    text: 'Des pièces uniques imaginées autour de votre histoire : prénom, âge, thème, couleurs. Comptez 5 à 7 jours pour une création sur-mesure.',
+    text: 'Des pièces uniques imaginées autour de votre histoire : prénom, âge, thème, couleurs, parfum. Pour un gâteau personnalisé, prévoyez idéalement 5 à 7 jours.',
     tags: ['Anniversaire', 'Enfants', 'Naissance', 'Amour', 'Fêtes'],
   },
   {
@@ -45,27 +48,21 @@ export const CATEGORIES = [
     id: 'tunisiennes',
     title: 'Douceurs tunisiennes',
     short: 'Mignardises, verrines, Ramadan & Aïd',
-    text: 'L’héritage tunisien sublimé par la rigueur de la pâtisserie française : pistache, miel d’oranger, croquant et fondant à la fois.',
+    text: 'L’héritage tunisien sublimé par la rigueur de la pâtisserie française : pistache, miel d’oranger, croquant et fondant à la fois. Également en coffrets à offrir.',
     tags: ['Mignardises', 'Ramadan & Aïd', 'Verrines', 'Gâteaux & tartes', 'Coffret'],
-  },
-  {
-    id: 'coffrets',
-    title: 'Coffrets',
-    short: 'Des écrins à offrir',
-    text: 'Écrins sucrés aux couleurs de la maison et box salées prêtes à partager : pour offrir ou pour recevoir.',
   },
   {
     id: 'sale',
     title: 'Salé',
-    short: 'Fricassés, wraps & burgers',
-    text: 'Fricassés, wraps, mini burgers, plateaux et buffets : une généreuse parenthèse méditerranéenne pour vos brunchs, apéritifs et événements.',
+    short: 'Plateaux, buffets & box',
+    text: 'Fricassés, wraps, mini burgers, plateaux, box et buffets : une généreuse parenthèse méditerranéenne pour vos brunchs, apéritifs et événements.',
     tags: ['Plateaux', 'Buffets', 'Box & coffrets', 'Apéritif'],
   },
   {
     id: 'jus',
     title: 'Jus',
-    short: 'Jus & smoothies maison',
-    text: 'Jus et smoothies maison, en carafe ou au verre, pour accompagner vos tables de fête, brunchs et événements.',
+    short: 'Jus frais maison',
+    text: 'Jus frais maison, en carafe ou au verre, pour accompagner vos tables de fête, brunchs et événements.',
   },
 ];
 
@@ -78,30 +75,84 @@ export const OCCASIONS = [
   { value: 'Pour le plaisir', sub: 'Une envie de gourmandise' },
 ];
 
+// Nos parfums (affichés en bas de la page Gâteaux et proposés dans le formulaire de commande)
+export const FLAVORS = {
+  intro: 'Parce que chaque gourmandise mérite une saveur à son image, L’instant Gourmand vous propose une sélection de parfums généreux et délicats pour sublimer vos gâteaux personnalisés.',
+  groups: [
+    {
+      title: 'Fraîcheur & fruité',
+      icon: 'berry',
+      items: [
+        ['Vanille & fruits rouges', 'une délicate crème vanillée associée à un mélange de fruits rouges.'],
+        ['Fraise & vanille', 'une alliance douce et fruitée, pleine de fraîcheur.'],
+        ['Pistache & framboise', 'la douceur de la pistache associée à la fraîcheur de la framboise.'],
+      ],
+    },
+    {
+      title: 'Chocolat & gourmandise',
+      icon: 'cocoa',
+      items: [
+        ['Tout chocolat', 'un gâteau intensément chocolaté pour les amateurs de cacao.'],
+        ['Chocolat & praliné', 'une association généreuse de chocolat et de praliné.'],
+        ['Chocolat & noisette', 'une alliance douce et croquante aux notes de noisette.'],
+        ['Chocolat & caramel', 'une combinaison fondante et délicieusement gourmande.'],
+      ],
+    },
+    {
+      title: 'Saveurs raffinées',
+      icon: 'nut',
+      items: [
+        ['Pistache', 'une saveur délicate et parfumée.'],
+        ['Praliné noisette', 'une gourmandise aux notes torréfiées.'],
+        ['Vanille & caramel beurre salé', 'une association douce et légèrement caramélisée.'],
+      ],
+    },
+  ],
+  special: 'Vous avez une association de saveurs en tête ? N’hésitez pas à nous en faire part ! Nous étudierons ensemble les possibilités pour créer un gâteau qui vous ressemble.',
+  note: 'Les parfums proposés peuvent varier selon les créations et les disponibilités.',
+};
+
+// Foire aux questions (page /faq/ et page Commander). Les réponses peuvent contenir des liens.
 export const FAQ = [
   {
-    q: 'Quel est le délai minimum pour commander ?',
-    a: 'Le délai minimum est de 48 heures pour la plupart de nos créations. Pour les pièces sur-mesure (gâteaux d’anniversaire, mariages, événements de grande ampleur), comptez plutôt 5 à 7 jours. Plus vous commandez tôt, plus Jihene peut peaufiner votre création dans les moindres détails.',
+    q: 'Comment passer une commande ?',
+    a: 'Pour passer commande, il vous suffit de nous <a class="link-line" href="/contact/">contacter</a> via le <a class="link-line" href="/commander/">formulaire du site</a> ou par WhatsApp. Présentez-nous votre projet, la date de votre événement, le nombre de personnes et vos envies. Nous vous accompagnerons dans la réalisation de votre création gourmande.',
   },
   {
-    q: 'Où venir chercher ma commande ?',
-    a: 'Les commandes sont à retirer directement à notre atelier de La Garenne-Colombes (92250), dans les Hauts-de-Seine. L’adresse exacte et les modalités de retrait vous sont communiquées par Jihene après confirmation de votre commande. Le créneau de retrait est défini ensemble selon vos disponibilités.',
+    q: 'Combien de temps à l’avance faut-il commander ?',
+    a: 'Nous vous conseillons de réserver votre création au minimum 5 à 7 jours à l’avance. Pour les gâteaux personnalisés et les commandes importantes, un délai supplémentaire peut être nécessaire. Les commandes sont acceptées selon nos disponibilités.',
   },
   {
-    q: 'Comment se passe le paiement ?',
-    a: 'Une fois le devis validé, un acompte de 30 % est demandé pour confirmer votre commande. Le solde est réglé au moment du retrait, en espèces ou par virement. Pour les commandes professionnelles, des conditions de facturation spécifiques peuvent être convenues.',
+    q: 'Proposez-vous des gâteaux personnalisés ?',
+    a: 'Oui ! Chaque gâteau est imaginé selon vos envies et le thème de votre événement : anniversaire, naissance, mariage, baptême ou toute autre occasion spéciale. Nous étudions ensemble votre projet afin de créer un gâteau unique.',
   },
   {
-    q: 'Puis-je personnaliser une création (saveurs, couleurs, taille) ?',
-    a: 'Absolument, c’est tout l’esprit de la maison. Jihene adapte saveurs, taille, présentation et thème selon vos envies. Allergies, intolérances, préférences : tout est pris en compte. Précisez-le dans le formulaire ou lors de votre échange avec elle.',
+    q: 'Peut-on choisir le parfum et la décoration du gâteau ?',
+    a: 'Bien sûr ! Vous pouvez choisir parmi nos différents <a class="link-line" href="/creations/gateaux/#nos-parfums">parfums</a> et nous faire part de vos inspirations pour la décoration. Chaque création est réalisée avec soin, en tenant compte de vos préférences et de la faisabilité du projet.',
   },
   {
-    q: 'Combien de temps les pâtisseries se conservent-elles ?',
-    a: 'Nos créations sont fraîches et préparées à la main, sans conservateurs. Les pâtisseries sucrées se conservent 2 à 3 jours au réfrigérateur dans leur écrin. Les fricassés et créations salées sont à consommer dans les 24 à 48 heures suivant le retrait. Jihene vous indique les conditions de conservation de chaque produit.',
+    q: 'Proposez-vous des buffets salés ?',
+    a: 'Oui, L’instant Gourmand réalise également des <a class="link-line" href="/creations/sale/">buffets salés</a> pour vos événements privés ou professionnels. Nous proposons différentes gourmandises salées adaptées à vos envies et au nombre de convives.',
   },
   {
-    q: 'Proposez-vous des cadeaux d’entreprise ?',
-    a: 'Oui : cadeaux clients, événements internes (séminaires, brunchs, lancements presse) et cadeaux de fin d’année. Coffrets personnalisables avec votre logo, commandes groupées, facturation pro : contactez-nous pour un projet sur-mesure.',
+    q: 'Où se situe L’instant Gourmand ?',
+    a: 'Nous sommes situés à La Garenne-Colombes et proposons nos créations sur commande dans les environs, selon les modalités convenues lors de la réservation.',
+  },
+  {
+    q: 'Comment récupérer ma commande ?',
+    a: 'Les modalités et horaires de retrait sont définis ensemble au moment de la commande. Toutes les informations vous seront communiquées lors de la confirmation.',
+  },
+  {
+    q: 'Comment obtenir un devis ?',
+    a: 'Pour recevoir un devis personnalisé, contactez-nous en précisant le type de prestation souhaitée, la date, le nombre de personnes et vos inspirations. Nous vous répondrons dans les meilleurs délais.',
+  },
+  {
+    q: 'Faut-il verser un acompte pour confirmer une commande ?',
+    a: 'Les modalités de réservation et de paiement vous seront précisées lors de l’établissement du devis. La commande est confirmée après validation des conditions convenues ensemble.',
+  },
+  {
+    q: 'Prenez-vous en compte les allergies et les intolérances alimentaires ?',
+    a: 'Merci de nous signaler toute allergie ou intolérance dès votre demande de devis. Nous vous informerons des possibilités et des précautions que nous pouvons prendre selon la préparation souhaitée.',
   },
 ];
 
@@ -124,3 +175,29 @@ export const TESTIMONIALS = [
   { text: 'Les deux sont très bons. Merci. Et la citronnade comme j’aime !', author: 'Une cliente', source: 'whatsapp' },
   { text: 'Bravo pour le salé, un délice !', author: 'Une cliente', source: 'whatsapp' },
 ];
+
+// Page Événements. `photos` : noms de photos (public/img) affichées dans la galerie.
+export const EVENTS = {
+  types: [
+    ['Mariages & fiançailles', 'Pièce maîtresse, mignardises et buffets pour un jour unique.'],
+    ['Anniversaires', 'Un gâteau à l’image de la personne fêtée, du premier au centième.'],
+    ['Baptêmes & naissances', 'Douceurs délicates, couleurs tendres et tables d’accueil soignées.'],
+    ['Ramadan & Aïd', 'Pâtisseries traditionnelles, coffrets et plateaux pour la rupture du jeûne.'],
+    ['Événements professionnels', 'Séminaires, lancements, cadeaux clients : buffets et coffrets à votre image.'],
+    ['Brunchs & réceptions', 'Salé, sucré et jus frais pour recevoir avec générosité.'],
+  ],
+  offer: [
+    ['Le gâteau signature', 'Imaginé pour votre thème, dans le parfum de votre choix.', '/creations/gateaux/'],
+    ['Les buffets salés', 'Plateaux, box et bouchées adaptés au nombre de convives.', '/creations/sale/'],
+    ['Les douceurs tunisiennes', 'Mignardises, verrines et coffrets à offrir à vos invités.', '/creations/tunisiennes/'],
+    ['Les jus frais', 'En carafe ou au verre, pour accompagner la fête.', '/creations/jus/'],
+  ],
+  photos: [
+    ['sale-buffet-festif', 'Buffet d’anniversaire autour du gâteau Maison de luxe'],
+    ['sale-buffet-jardin', 'Buffet de réception en plein air'],
+    ['sale-grand-buffet', 'Grand buffet de bouchées et mini burgers'],
+    ['sale-plateau-jardin', 'Plateau de réception sur table fleurie'],
+    ['gateau-maison-de-luxe', 'Gâteau d’anniversaire Maison de luxe'],
+    ['sale-plateau-signature', 'Plateau signature pour une réception'],
+  ],
+};

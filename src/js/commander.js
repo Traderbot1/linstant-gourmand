@@ -31,7 +31,7 @@ function valid() {
   if (!checkRequired(form, note)) return false;
   if (form.date.value < form.date.min) {
     form.date.focus();
-    note.textContent = `Le délai minimum de préparation est de ${CONTACT.minDelayHours} heures : merci de choisir une date à partir du ${longDate(form.date.min)}.`;
+    note.textContent = `Le délai minimum est de ${CONTACT.minDelayHours} heures selon la prestation (idéalement 5 à 7 jours pour un gâteau personnalisé) : merci de choisir une date à partir du ${longDate(form.date.min)}.`;
     return false;
   }
   return true;
@@ -52,6 +52,7 @@ function message() {
     `🎉 *Occasion* : ${d.get('occasion')}`,
     picks.length ? `🍰 *Créations souhaitées* :\n${picks.map((p) => `   • ${p}`).join('\n')}` : '🍰 *Créations* : à définir ensemble',
     d.get('details') && `📝 *Précisions* : ${d.get('details')}`,
+    d.get('parfum') && `🍰 *Parfum* : ${d.get('parfum')}`,
     '',
     `📅 *Date* : ${longDate(d.get('date'))}`,
     `⏰ *Créneau* : ${d.get('creneau')}`,

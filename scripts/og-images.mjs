@@ -3,7 +3,7 @@
 //   npm run og
 //
 // Chaque image est mise en page en HTML (polices et logo du site) puis capturée par un navigateur.
-// Contenu de chaque image : src/og.js. Photos : photos/<photo>.jpg (originaux sans logo).
+// Contenu de chaque image : src/og.js. Photos : photos/<photo>.jpg (originaux), sinon public/img/<photo>-1400.webp.
 // Nécessite Playwright avec Chromium (`npm i -D playwright && npx playwright install chromium`),
 // ou PLAYWRIGHT_PATH pointant vers une installation existante.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -24,7 +24,8 @@ const mono = (await readFile(join(ROOT, 'public/brand/monogram.svg'), 'utf8')).r
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function page({ eyebrow, heading, photo }) {
-  const src = ['jpg', 'jpeg', 'png', 'webp'].map((e) => `photos/${photo}.${e}`).find((p) => existsSync(join(ROOT, p)));
+  // Original dans photos/ si disponible, sinon la version publiée du site
+  const src = [...['jpg', 'jpeg', 'png', 'webp'].map((e) => `photos/${photo}.${e}`), `public/img/${photo}-1400.webp`].find((p) => existsSync(join(ROOT, p)));
   if (!src) throw new Error(`Photo introuvable : photos/${photo}.jpg`);
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: Italiana; src: url(${font('italiana', 'italiana')}); }

@@ -1,9 +1,9 @@
 // ─────────────────────────────────────────────────────────────
 //  Les créations affichées sur le site.
 //  `image` = nom de la photo dans public/img/ (sans -800.webp / -1400.webp).
-//  Tant que la photo n'existe pas, une tuile « photo à venir » s'affiche.
+//  Une création sans photo est masquée, sauf si elle porte `soon: true` (tuile « photo à venir »).
 //  Pour importer les photos : voir le README (npm run photos).
-//  `category` doit correspondre à un `id` de CATEGORIES (config.js) ; `also` = autres sections où l'afficher.
+//  `category` doit correspondre à un `id` de CATEGORIES (config.js) ; `also` (facultatif) = autres sections où l'afficher.
 // ─────────────────────────────────────────────────────────────
 export const CREATIONS = [
   // Gâteaux (featured: true = mis en avant sur l’accueil)
@@ -14,7 +14,6 @@ export const CREATIONS = [
   { id: 'vintage-rubans', title: 'Vintage aux rubans', category: 'gateaux', tag: 'Anniversaire', description: 'Style vintage, poches de crème et nœuds de satin rose, présenté dans sa boîte.', image: 'gateau-vintage-rubans' },
   { id: 'bienvenue-bebe', title: 'Bienvenue bébé', category: 'gateaux', tag: 'Naissance', description: 'Bébé endormi sur son coussin et décor toile de Jouy bleu.', image: 'gateau-bienvenue-bebe' },
   { id: 'initiales-dorees', title: 'Initiales dorées', category: 'gateaux', tag: 'Amour', description: 'Topper de couple, initiales dorées, roses blanches et voile rosé.', image: 'gateau-initiales-dorees', featured: true },
-  { id: 'omra', title: 'Omra Makboula', category: 'gateaux', tag: 'Fêtes', description: 'Mosquée et chapelet en chocolat, message en calligraphie arabe.', image: 'gateau-omra' },
   { id: 'true-love', title: 'True Love', category: 'gateaux', tag: 'Amour', description: 'Gâteau rouge passion, ourson, cœurs et petit cadeau en pâte à sucre.', image: 'gateau-love-ourson' },
   { id: 'village-schtroumpfs', title: 'Le petit village', category: 'gateaux', tag: 'Enfants', description: 'Maison champignon, petits lutins bleus et prénom en relief.', image: 'gateau-village-schtroumpfs', featured: true },
   { id: 'happy-new-home', title: 'Happy New Home', category: 'gateaux', tag: 'Fêtes', description: 'Pour une crémaillère : clé dorée, porte d’entrée et lierre en sucre.', image: 'gateau-happy-new-home' },
@@ -42,6 +41,9 @@ export const CREATIONS = [
   { id: 'bento-couronne-perles', title: 'Couronne de perles', category: 'bento', tag: 'Bento', description: 'Velours prune, perles nacrées et couronne dorée : un petit gâteau de reine.', image: 'bento-couronne-perles', featured: true },
   { id: 'bento-bleu-nuit', title: 'Bleu nuit', category: 'bento', tag: 'Bento', description: 'Fleur de velours bleu nuit et plaque au message personnalisé.', image: 'bento-bleu-nuit' },
   { id: 'bento-nuage-blanc', title: 'Nuage blanc', category: 'bento', tag: 'Bento', description: 'Nuage de velours blanc, chiffres bleu nuit et médaillon « Happy Birthday ».', image: 'bento-nuage-blanc' },
+  { id: 'bento-birthday-princess', title: 'Birthday Princess', category: 'bento', tag: 'Bento', description: 'Couronne de velours blanc et médaillon sablé gravé « Happy Birthday Princess ».', image: 'bento-birthday-princess', featured: true },
+  { id: 'bento-princesse-bougie', title: 'Douceur princesse', category: 'bento', tag: 'Bento', description: 'Le bento velours blanc et son médaillon sablé, sur disque doré.', image: 'bento-princesse-bougie' },
+  { id: 'omra', title: 'Omra Makboula', category: 'bento', tag: 'Bento', description: 'Mosquée et chapelet en chocolat, message en calligraphie arabe.', image: 'gateau-omra' },
 
   // Trompe-l'œil
   {
@@ -62,9 +64,13 @@ export const CREATIONS = [
     image: 'trompe-loeil-cafe',
   },
 
+  { id: 'trompe-loeil-mangue', title: 'Mangue', category: 'trompe-loeil', tag: 'Trompe-l’œil signature', description: 'Une mangue plus vraie que nature : coque veloutée, cœur fruité et ensoleillé.', image: 'trompe-loeil-mangue', soon: true },
+  { id: 'trompe-loeil-framboise', title: 'Framboise', category: 'trompe-loeil', tag: 'Trompe-l’œil signature', description: 'Une framboise géante en trompe-l’œil, cœur fruité et acidulé.', image: 'trompe-loeil-framboise', soon: true },
+  { id: 'trompe-loeil-pistache', title: 'Pistache', category: 'trompe-loeil', tag: 'Trompe-l’œil signature', description: 'Une pistache en trompe-l’œil, cœur fondant à la pistache.', image: 'trompe-loeil-pistache', soon: true },
+
   // Douceurs tunisiennes
+  { id: 'gateau-bourgeois', title: 'Gâteau bourgeois', category: 'tunisiennes', tag: 'Gâteaux & tartes', description: 'Le grand classique tunisien : génoise et crème, côtés croustillants aux fruits secs, pistache et boutons de rose.', image: 'tunis-gateau-ramadan-mubarak', featured: true },
   { id: 'baklava-pistache', title: 'Baklava pistache', category: 'tunisiennes', tag: 'Mignardises', description: 'Feuilletage croustillant, pistache généreuse et miel.', image: 'tunis-baklava-pistache', featured: true },
-  { id: 'ramadan-mubarak', title: 'Ramadan Mubarak', category: 'tunisiennes', tag: 'Ramadan & Aïd', description: 'Grand gâteau croustillant, pistache, boutons de rose et médaillon doré.', image: 'tunis-gateau-ramadan-mubarak', featured: true },
   { id: 'tarte-pistache-ramadan', title: 'Croissant doré', category: 'tunisiennes', tag: 'Ramadan & Aïd', description: 'Tarte à la pistache, croissant de lune et calligraphie dorés.', image: 'tunis-tarte-pistache-ramadan' },
   { id: 'croissant-de-lune', title: 'Croissant de lune', category: 'tunisiennes', tag: 'Ramadan & Aïd', description: 'Gâteau en croissant de lune et sablés aux motifs de l’Aïd.', image: 'tunis-croissant-de-lune' },
   { id: 'pops-ramadan', title: 'Pops de l’Aïd', category: 'tunisiennes', tag: 'Ramadan & Aïd', description: 'Bouchées aux fruits secs en sucettes dorées, présentoir « Ramadan Mubarak ».', image: 'tunis-pops-ramadan' },
@@ -84,21 +90,25 @@ export const CREATIONS = [
   { id: 'sables-confiture', title: 'Sablés à la confiture', category: 'tunisiennes', tag: 'Mignardises', description: 'Sablés fleuris et biscuits fourrés à la confiture.', image: 'tunis-sables-confiture' },
   { id: 'gateau-semoule', title: 'Gâteau de semoule', category: 'tunisiennes', tag: 'Gâteaux & tartes', description: 'Moelleux de semoule doré, pistaches et amandes.', image: 'tunis-gateau-semoule' },
   { id: 'coupes-fruitees', title: 'Coupes fruitées', category: 'tunisiennes', tag: 'Verrines', description: 'Fraise, banane et pistache en coupe individuelle.', image: 'tunis-coupes-fruitees' },
+  { id: 'bouchees-pistache', title: 'Bouchées pistache', category: 'tunisiennes', tag: 'Mignardises', description: 'Bouchées moelleuses à la pistache, cœur de perles, en boîte de vingt.', image: 'tunis-bouchees-pistache' },
+  { id: 'bouchees-amande', title: 'Bouchées amande', category: 'tunisiennes', tag: 'Mignardises', description: 'Bouchées dorées aux fruits secs et perles de chocolat, en boîte de vingt.', image: 'tunis-bouchees-amande' },
+  { id: 'douceurs-rose', title: 'Douceurs à la rose', category: 'tunisiennes', tag: 'Mignardises', description: 'Mignardises poudrées et boutons de rose séchés.', image: 'tunis-douceurs-rose' },
+  { id: 'carres-cacao', title: 'Carrés cacao', category: 'tunisiennes', tag: 'Mignardises', description: 'Carrés au chocolat gravés d’une rosace.', image: 'tunis-carres-cacao' },
 
-  // Coffrets (visibles aussi dans « Douceurs tunisiennes »)
-  { id: 'coffret-bordeaux', title: 'Coffret Bordeaux', category: 'coffrets', tag: 'Coffret', description: 'Le coffret signature aux couleurs de la maison : douze douceurs assorties.', image: 'coffret-bordeaux', featured: true, also: ['tunisiennes'] },
-  { id: 'coffret-prestige', title: 'Coffret Prestige', category: 'coffrets', tag: 'Coffret', description: 'Seize pièces : chocolat, amande, pistache et madeleines dorées.', image: 'coffret-prestige', also: ['tunisiennes'] },
-  { id: 'coffret-rose', title: 'Coffret Rose', category: 'coffrets', tag: 'Coffret', description: 'Neuf mignardises pistache, amande et chocolat dans un écrin rose.', image: 'coffret-rose', also: ['tunisiennes'] },
-  { id: 'coffret-blanc', title: 'Coffret Blanc', category: 'coffrets', tag: 'Coffret', description: 'Un écrin blanc garni de biscuits artisanaux.', image: 'coffret-blanc', also: ['tunisiennes'] },
+  // Coffrets sucrés (section Douceurs tunisiennes)
+  { id: 'coffret-bordeaux', title: 'Coffret Bordeaux', category: 'tunisiennes', tag: 'Coffret', description: 'Le coffret signature aux couleurs de la maison : douze douceurs assorties.', image: 'coffret-bordeaux', featured: true },
+  { id: 'coffret-prestige', title: 'Coffret Prestige', category: 'tunisiennes', tag: 'Coffret', description: 'Seize pièces : chocolat, amande, pistache et madeleines dorées.', image: 'coffret-prestige' },
+  { id: 'coffret-rose', title: 'Coffret Rose', category: 'tunisiennes', tag: 'Coffret', description: 'Neuf mignardises pistache, amande et chocolat dans un écrin rose.', image: 'coffret-rose' },
+  { id: 'coffret-blanc', title: 'Coffret Blanc', category: 'tunisiennes', tag: 'Coffret', description: 'Un écrin blanc garni de biscuits artisanaux.', image: 'coffret-blanc' },
 
-  // Salé (les box apparaissent aussi dans « Coffrets »)
-  { id: 'buffet-festif', title: 'Buffet festif', category: 'sale', tag: 'Buffets', description: 'Un buffet complet autour du gâteau Maison de luxe : sandwichs, bouchées et douceurs.', image: 'sale-buffet-festif', featured: true },
+  // Salé
   { id: 'plateau-prestige', title: 'Plateau prestige', category: 'sale', tag: 'Plateaux', description: 'Mini burgers, tartelettes, feuilletés et canapés.', image: 'sale-plateau-prestige', featured: true },
-  { id: 'fricasse-thon', title: 'Fricassés', category: 'sale', tag: 'Box & coffrets', description: 'Le fricassé tunisien garni au thon et aux olives, en coffret.', image: 'sale-fricasses', also: ['coffrets'] },
-  { id: 'burgers-gourmets', title: 'Mini burgers', category: 'sale', tag: 'Box & coffrets', description: 'Mini burgers gourmets et tomates cerises, en coffret.', image: 'sale-mini-burgers', also: ['coffrets'] },
-  { id: 'box-wraps', title: 'Box de wraps', category: 'sale', tag: 'Box & coffrets', description: 'Wraps croustillants noués à la main, en coffret.', image: 'sale-box-wraps', also: ['coffrets'] },
-  { id: 'coffret-mediterranee', title: 'Coffret Méditerranée', category: 'sale', tag: 'Box & coffrets', description: 'Verrines de crevettes, carrés et bricks en coffret.', image: 'sale-coffret-mediterranee', also: ['coffrets'] },
-  { id: 'coffret-brunch', title: 'Coffret brunch', category: 'sale', tag: 'Box & coffrets', description: 'Verrines, sandwichs croustillants et salades, en coffret.', image: 'sale-coffret-brunch', also: ['coffrets'] },
+  { id: 'buffet-festif', title: 'Buffet festif', category: 'sale', tag: 'Buffets', description: 'Un buffet complet autour du gâteau Maison de luxe : sandwichs, bouchées et douceurs.', image: 'sale-buffet-festif', featured: true },
+  { id: 'fricasse-thon', title: 'Fricassés', category: 'sale', tag: 'Box & coffrets', description: 'Le fricassé tunisien garni au thon et aux olives, en coffret.', image: 'sale-fricasses' },
+  { id: 'burgers-gourmets', title: 'Mini burgers', category: 'sale', tag: 'Box & coffrets', description: 'Mini burgers gourmets et tomates cerises, en coffret.', image: 'sale-mini-burgers' },
+  { id: 'box-wraps', title: 'Box de wraps', category: 'sale', tag: 'Box & coffrets', description: 'Wraps croustillants noués à la main, en coffret.', image: 'sale-box-wraps' },
+  { id: 'coffret-mediterranee', title: 'Coffret Méditerranée', category: 'sale', tag: 'Box & coffrets', description: 'Verrines de crevettes, carrés et bricks en coffret.', image: 'sale-coffret-mediterranee' },
+  { id: 'coffret-brunch', title: 'Coffret brunch', category: 'sale', tag: 'Box & coffrets', description: 'Verrines, sandwichs croustillants et salades, en coffret.', image: 'sale-coffret-brunch' },
   { id: 'box-kraft', title: 'Box apéritive', category: 'sale', tag: 'Box & coffrets', description: 'Sandwichs et pains garnis présentés en box kraft.', image: 'sale-box-kraft' },
   { id: 'grand-buffet', title: 'Grand buffet', category: 'sale', tag: 'Buffets', description: 'Mini burgers, croissants garnis et bouchées pour vos réceptions.', image: 'sale-grand-buffet' },
   { id: 'plateau-gourmand', title: 'Plateau gourmand', category: 'sale', tag: 'Plateaux', description: 'Crevettes, croquettes, sandwichs et feuilletés.', image: 'sale-plateau-gourmand' },
@@ -109,9 +119,18 @@ export const CREATIONS = [
   { id: 'cuilleres-aperitives', title: 'Cuillères apéritives', category: 'sale', tag: 'Apéritif', description: 'Quatre bouchées en cuillère, servies sur ardoise.', image: 'sale-cuilleres-aperitives' },
   { id: 'carres-sales', title: 'Carrés salés', category: 'sale', tag: 'Apéritif', description: 'Carrés moelleux garnis, tomates cerises piquées.', image: 'sale-carres-sales' },
   { id: 'carres-aperitifs', title: 'Carrés apéritifs', category: 'sale', tag: 'Apéritif', description: 'Petites bouchées piquées, présentées sur plateau doré.', image: 'sale-carres-aperitifs' },
+  { id: 'plateau-signature', title: 'Plateau signature', category: 'sale', tag: 'Plateaux', description: 'Bricks, crevettes, carrés à la pistache et bouchées sur plateau doré.', image: 'sale-plateau-signature', featured: true },
+  { id: 'buffet-jardin', title: 'Buffet au jardin', category: 'sale', tag: 'Buffets', description: 'Un buffet complet en plein air : plateaux salés, verrines et douceurs.', image: 'sale-buffet-jardin' },
+  { id: 'plateau-jardin', title: 'Plateau de réception', category: 'sale', tag: 'Plateaux', description: 'Bouchées, tartelettes et feuilletés sur plateau sculpté.', image: 'sale-plateau-jardin' },
+  { id: 'wraps-croustillants', title: 'Wraps croustillants', category: 'sale', tag: 'Plateaux', description: 'Wraps au poulet pané, pliés et noués à la main.', image: 'sale-wraps-croustillants' },
+  { id: 'box-crevettes', title: 'Box madeleines crevettes', category: 'sale', tag: 'Box & coffrets', description: 'Madeleines salées garnies de crevettes, olives et persil, en coffret.', image: 'sale-box-crevettes' },
+  { id: 'box-saumon', title: 'Box madeleines saumon', category: 'sale', tag: 'Box & coffrets', description: 'Madeleines salées au saumon fumé, olives et persil, en coffret.', image: 'sale-box-saumon' },
 
   // Jus
   { id: 'jus-rubis', title: 'Jus de fraise', category: 'jus', tag: 'Jus', description: 'Fraises pressées, servi frais en carafe ou au verre.', image: 'jus-rubis', featured: true },
   { id: 'jus-soleil', title: 'Jus d’orange', category: 'jus', tag: 'Jus', description: 'Oranges pressées, servi frais en carafe ou au verre.', image: 'jus-soleil' },
-  { id: 'jus-orange-banane', title: 'Smoothie orange-banane', category: 'jus', tag: 'Smoothie', description: 'Orange pressée et banane, servi bien frais.', image: 'jus-orange-banane' },
+  { id: 'jus-orange-banane', title: 'Jus orange-banane', category: 'jus', tag: 'Jus', description: 'Orange pressée et banane, servi bien frais.', image: 'jus-orange-banane' },
+  { id: 'jus-kiwi-banane', title: 'Jus kiwi-banane', category: 'jus', tag: 'Jus', description: 'Kiwi et banane mixés, frais et onctueux.', image: 'jus-kiwi-banane', soon: true },
+  { id: 'jus-noisettes', title: 'Jus noisettes', category: 'jus', tag: 'Jus', description: 'Une boisson onctueuse et gourmande à la noisette.', image: 'jus-noisettes', soon: true },
+  { id: 'jus-pistache', title: 'Jus pistache', category: 'jus', tag: 'Jus', description: 'Une boisson onctueuse et parfumée à la pistache.', image: 'jus-pistache', soon: true },
 ];

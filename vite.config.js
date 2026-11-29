@@ -44,7 +44,7 @@ const partials = () => ({
 const sitemap = () => ({
   name: 'sitemap',
   generateBundle() {
-    const urls = ['/', '/creations/', ...CATEGORIES.map((c) => `/creations/${c.id}/`), '/commander/', '/contact/'];
+    const urls = ['/', '/creations/', ...CATEGORIES.map((c) => `/creations/${c.id}/`), '/evenements/', '/avis/', '/faq/', '/commander/', '/contact/'];
     const today = new Date().toISOString().slice(0, 10);
     const body = urls.map((u) => `  <url><loc>https://linstantg.com${u}</loc><lastmod>${today}</lastmod></url>`).join('\n');
     this.emitFile({
@@ -65,6 +65,9 @@ export default defineConfig({
         creations: resolve(root, 'creations/index.html'),
         commander: resolve(root, 'commander/index.html'),
         contact: resolve(root, 'contact/index.html'),
+        evenements: resolve(root, 'evenements/index.html'),
+        avis: resolve(root, 'avis/index.html'),
+        faq: resolve(root, 'faq/index.html'),
         ...sectionPages(),
       },
     },

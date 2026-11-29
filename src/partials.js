@@ -1,8 +1,8 @@
 // Gabarits HTML partagés, injectés au build par le plugin Vite (vite.config.js).
 // Tout est rendu en HTML statique : bon pour le référencement et le chargement.
 import { existsSync, readFileSync } from 'node:fs';
-import { CATEGORIES, CONTACT, FAQ, OCCASIONS, TESTIMONIALS } from './js/config.js';
-import { CREATIONS } from './js/data.js';
+import { CATEGORIES, CONTACT, EVENTS, FAQ, FLAVORS, OCCASIONS, TESTIMONIALS } from './js/config.js';
+import { CREATIONS as ALL_CREATIONS } from './js/data.js';
 import { OG_PAGES, ogImageUrl, pageUrl } from './og.js';
 
 const svg = (name, attrs = '') =>
@@ -38,6 +38,8 @@ export function img(name, alt, sizes = '(max-width: 760px) 90vw, 33vw', extra = 
 
 const monoTile = (soon = false) => `<div class="mono-tile${soon ? ' mono-tile--soon' : ''}" aria-hidden="true">${svg('monogram')}</div>`;
 const media = (c, sizes) => (hasImage(c.image) ? img(c.image, c.title, sizes) : monoTile(true));
+// Une création sans photo n'est affichée que si elle est marquée `soon` (« photo à venir »)
+const CREATIONS = ALL_CREATIONS.filter((c) => c.soon || hasImage(c.image));
 const withImages = () => CREATIONS.filter((c) => hasImage(c.image));
 // Une création s'affiche dans sa section et dans celles listées dans `also`.
 const inSection = (c, id) => c.category === id || c.also?.includes(id);
@@ -83,9 +85,10 @@ export function header() {
           <div class="mega__preview" aria-hidden="true">${previews}</div>
         </div>
       </div>
-      <a class="link-line" href="/#atelier">L’atelier</a>
+      <a class="link-line" href="/evenements/" data-nav="evenements">Événements</a>
+      <a class="link-line" href="/avis/" data-nav="avis">Avis clients</a>
+      <a class="link-line" href="/faq/" data-nav="faq">FAQ</a>
       <a class="link-line" href="/contact/" data-nav="contact">Contact</a>
-      <a class="nav__tel link-line" href="tel:${tel()}">${CONTACT.phone}</a>
     </div>
     <a class="btn" href="/commander/" data-magnetic data-nav="commander">Commander ${ARROW}</a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
@@ -95,6 +98,9 @@ export function header() {
   <nav class="mobile-menu__main" aria-label="Menu mobile">
     <a href="/">Accueil</a>
     <a href="/creations/">Créations</a>
+    <a href="/evenements/">Événements</a>
+    <a href="/avis/">Avis clients</a>
+    <a href="/faq/">FAQ</a>
     <a href="/#atelier">L’atelier</a>
     <a href="/commander/">Commander</a>
     <a href="/contact/">Contact</a>
@@ -134,8 +140,10 @@ export function footer() {
       <div><h4>L’atelier</h4><ul>
         <li>${CONTACT.city}</li>
         <li>${CONTACT.region}, ${CONTACT.postalCode}</li>
-        <li class="muted">Retrait à l’atelier</li>
-        <li class="muted">Sur commande, ${CONTACT.minDelayHours} h minimum</li>
+        <li class="muted">Sur commande, ${CONTACT.delay}</li>
+        <li><a class="link-line" href="/evenements/">Événements</a></li>
+        <li><a class="link-line" href="/avis/">Avis clients</a></li>
+        <li><a class="link-line" href="/faq/">FAQ</a></li>
       </ul></div>
       <div><h4>Contact</h4><ul>
         <li><a class="link-line" href="tel:${tel()}">${CONTACT.phone}</a></li>
@@ -294,7 +302,8 @@ export function faq() {
 
 export function promises() {
   return `<ul class="promises">
-  <li>${ICONS.clock}<small>Délai minimum</small><b>${CONTACT.minDelayHours} heures</b></li>
+  <li>${ICONS.clock}<small>Délai minimum</small><b>48 h selon la prestation</b></li>
+  <li>${ICONS.clock}<small>Gâteaux personnalisés</small><b>Idéalement 5 à 7 jours</b></li>
   <li>${ICONS.check}<small>Création</small><b>Sur-mesure</b></li>
   <li>${ICONS.pin}<small>Retrait</small><b>${CONTACT.city}</b></li>
 </ul>`;
@@ -324,7 +333,7 @@ export function channels() {
 export function atelierInfo() {
   return `<ul class="info-list">
   <li>${ICONS.pin}<div><small>Adresse</small><b>${CONTACT.city}</b><span>${CONTACT.postalCode} · ${CONTACT.region}</span></div></li>
-  <li>${ICONS.check}<div><small>Retrait</small><b>À l’atelier</b><span>Sur commande, ${CONTACT.minDelayHours} h minimum</span></div></li>
+  <li>${ICONS.check}<div><small>Retrait</small><b>Sur commande</b><span>${CONTACT.delay} · personnalisé : 5 à 7 jours</span></div></li>
   <li>${ICONS.clock}<div><small>Disponibilité</small><b>${CONTACT.hours}</b><span>Réponse sous 24 h</span></div></li>
   <li>${ICONS.phone}<div><small>Contact direct</small><b><a class="link-line" href="tel:${tel()}">${CONTACT.phone}</a></b><span><a class="link-line" href="mailto:${CONTACT.email}">${CONTACT.email}</a></span></div></li>
 </ul>`;
@@ -334,6 +343,71 @@ export function socialCards() {
   return `
 <a class="social-card reveal-up" href="${CONTACT.instagram}" target="_blank" rel="noopener"><span class="channel__icon">${ICONS.instagram}</span><span><small>Instagram</small><b>L’instant Gourmand</b><span>${CONTACT.instagramHandle}</span></span></a>
 <a class="social-card reveal-up" href="${CONTACT.facebook}" target="_blank" rel="noopener"><span class="channel__icon">${ICONS.facebook}</span><span><small>Facebook</small><b>L’instant Gourmand</b><span>${CONTACT.facebookHandle}</span></span></a>`;
+}
+
+// ─── Nos parfums ───
+const FLAVOR_ICONS = {
+  berry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 7c4 0 7 2.5 7 6.5S15.5 21 12 21s-7-3.5-7-7.5S8 7 12 7z"/><path d="M12 7V3M9 4.5l3 2.5 3-2.5"/><path d="M9.5 12h.01M14.5 12h.01M12 15h.01M9.5 17h.01M14.5 17h.01" stroke-width="2" stroke-linecap="round"/></svg>',
+  cocoa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M12 3v18"/></svg>',
+  nut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 4c4.5 0 8 3 8 7.5S16.5 20 12 20 4 16 4 11.5 7.5 4 12 4z"/><path d="M12 4v16M8 7c1.5 3 1.5 7 0 10M16 7c-1.5 3-1.5 7 0 10"/></svg>',
+};
+
+export function flavors() {
+  const groups = FLAVORS.groups
+    .map(
+      (g) => `<article class="flavor reveal-up">
+  <span class="flavor__icon">${FLAVOR_ICONS[g.icon] ?? ''}</span>
+  <h3 class="flavor__title">${g.title}</h3>
+  <ul>${g.items.map(([n, d]) => `<li><b>${n}</b><span>${d}</span></li>`).join('')}</ul>
+</article>`,
+    )
+    .join('');
+  return `<section class="flavors" id="nos-parfums" aria-labelledby="nos-parfums-title">
+  <div class="flavors__head">
+    <p class="eyebrow">Nos parfums</p>
+    <h2 class="display h2" id="nos-parfums-title" data-split>Une saveur <span class="script">à votre image</span></h2>
+    <p class="lead">${FLAVORS.intro}</p>
+  </div>
+  <div class="flavors__grid">${groups}</div>
+  <div class="flavors__special reveal-up">
+    <h3 class="display h3">Une envie particulière ?</h3>
+    <p>${FLAVORS.special}</p>
+    <a class="btn" href="/commander/" data-magnetic>Composer mon gâteau ${ARROW}</a>
+    <p class="flavors__note">${FLAVORS.note}</p>
+  </div>
+</section>`;
+}
+
+// Section affichée sous la galerie d'une page de section (seulement pour les gâteaux)
+export function sectionExtra(id) {
+  return id === 'gateaux' ? flavors() : '';
+}
+
+// Liste déroulante des parfums dans le formulaire de commande
+export function flavorOptions() {
+  return FLAVORS.groups
+    .map((g) => `<optgroup label="${g.title}">${g.items.map(([n]) => `<option>${n}</option>`).join('')}</optgroup>`)
+    .join('');
+}
+
+// ─── Page Événements ───
+export function eventTypes() {
+  return `<div class="event-types">${EVENTS.types
+    .map(([t, d], i) => `<article class="event-type reveal-up"><span class="event-type__n">${pad(i + 1)}</span><h3>${t}</h3><p>${d}</p></article>`)
+    .join('')}</div>`;
+}
+
+export function eventOffer() {
+  return `<ul class="event-offer">${EVENTS.offer
+    .map(([t, d, href]) => `<li class="reveal-up"><a href="${href}"><b>${t}</b><span>${d}</span>${ARROW}</a></li>`)
+    .join('')}</ul>`;
+}
+
+export function eventGallery() {
+  return `<div class="event-gallery">${EVENTS.photos
+    .filter(([name]) => hasImage(name))
+    .map(([name, alt], i) => `<figure class="event-photo reveal-up${i === 0 ? ' event-photo--wide' : ''}">${img(name, alt, '(max-width: 760px) 92vw, 45vw')}<figcaption>${alt}</figcaption></figure>`)
+    .join('')}</div>`;
 }
 
 // ─── Avis clients ───

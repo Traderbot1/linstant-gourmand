@@ -24,6 +24,16 @@
       "source": "/commander.html",
       "destination": "/commander/",
       "permanent": true
+    },
+    {
+      "source": "/creations/coffrets",
+      "destination": "/creations/tunisiennes/",
+      "permanent": true
+    },
+    {
+      "source": "/creations/coffrets/",
+      "destination": "/creations/tunisiennes/",
+      "permanent": true
     }
   ],
   "headers": [
