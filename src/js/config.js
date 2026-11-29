@@ -113,44 +113,59 @@ export const FLAVORS = {
 };
 
 // Foire aux questions (page /faq/ et page Commander). Les réponses peuvent contenir des liens.
+export const FAQ_GROUPS = [
+  { id: 'commande', title: 'Commander', text: 'Délais, devis et confirmation.' },
+  { id: 'creations', title: 'Nos créations', text: 'Personnalisation, parfums, salé, allergies.' },
+  { id: 'pratique', title: 'Infos pratiques', text: 'Adresse et retrait.' },
+];
 export const FAQ = [
   {
+    group: 'commande',
     q: 'Comment passer une commande ?',
     a: 'Pour passer commande, il vous suffit de nous <a class="link-line" href="/contact/">contacter</a> via le <a class="link-line" href="/commander/">formulaire du site</a> ou par WhatsApp. Présentez-nous votre projet, la date de votre événement, le nombre de personnes et vos envies. Nous vous accompagnerons dans la réalisation de votre création gourmande.',
   },
   {
+    group: 'commande',
     q: 'Combien de temps à l’avance faut-il commander ?',
     a: 'Nous vous conseillons de réserver votre création au minimum 5 à 7 jours à l’avance. Pour les gâteaux personnalisés et les commandes importantes, un délai supplémentaire peut être nécessaire. Les commandes sont acceptées selon nos disponibilités.',
   },
   {
+    group: 'creations',
     q: 'Proposez-vous des gâteaux personnalisés ?',
     a: 'Oui ! Chaque gâteau est imaginé selon vos envies et le thème de votre événement : anniversaire, naissance, mariage, baptême ou toute autre occasion spéciale. Nous étudions ensemble votre projet afin de créer un gâteau unique.',
   },
   {
+    group: 'creations',
     q: 'Peut-on choisir le parfum et la décoration du gâteau ?',
     a: 'Bien sûr ! Vous pouvez choisir parmi nos différents <a class="link-line" href="/creations/gateaux/#nos-parfums">parfums</a> et nous faire part de vos inspirations pour la décoration. Chaque création est réalisée avec soin, en tenant compte de vos préférences et de la faisabilité du projet.',
   },
   {
+    group: 'creations',
     q: 'Proposez-vous des buffets salés ?',
     a: 'Oui, L’instant Gourmand réalise également des <a class="link-line" href="/creations/sale/">buffets salés</a> pour vos événements privés ou professionnels. Nous proposons différentes gourmandises salées adaptées à vos envies et au nombre de convives.',
   },
   {
+    group: 'pratique',
     q: 'Où se situe L’instant Gourmand ?',
     a: 'Nous sommes situés à La Garenne-Colombes et proposons nos créations sur commande dans les environs, selon les modalités convenues lors de la réservation.',
   },
   {
+    group: 'pratique',
     q: 'Comment récupérer ma commande ?',
     a: 'Les modalités et horaires de retrait sont définis ensemble au moment de la commande. Toutes les informations vous seront communiquées lors de la confirmation.',
   },
   {
+    group: 'commande',
     q: 'Comment obtenir un devis ?',
     a: 'Pour recevoir un devis personnalisé, contactez-nous en précisant le type de prestation souhaitée, la date, le nombre de personnes et vos inspirations. Nous vous répondrons dans les meilleurs délais.',
   },
   {
+    group: 'commande',
     q: 'Faut-il verser un acompte pour confirmer une commande ?',
     a: 'Les modalités de réservation et de paiement vous seront précisées lors de l’établissement du devis. La commande est confirmée après validation des conditions convenues ensemble.',
   },
   {
+    group: 'creations',
     q: 'Prenez-vous en compte les allergies et les intolérances alimentaires ?',
     a: 'Merci de nous signaler toute allergie ou intolérance dès votre demande de devis. Nous vous informerons des possibilités et des précautions que nous pouvons prendre selon la préparation souhaitée.',
   },

@@ -1,7 +1,7 @@
 // Gabarits HTML partagés, injectés au build par le plugin Vite (vite.config.js).
 // Tout est rendu en HTML statique : bon pour le référencement et le chargement.
 import { existsSync, readFileSync } from 'node:fs';
-import { CATEGORIES, CONTACT, EVENTS, FAQ, FLAVORS, OCCASIONS, TESTIMONIALS } from './js/config.js';
+import { CATEGORIES, CONTACT, EVENTS, FAQ, FAQ_GROUPS, FLAVORS, OCCASIONS, TESTIMONIALS } from './js/config.js';
 import { CREATIONS as ALL_CREATIONS } from './js/data.js';
 import { OG_PAGES, ogImageUrl, pageUrl } from './og.js';
 
@@ -294,10 +294,49 @@ export function productPicks() {
   }).join('');
 }
 
+const faqItem = (f, n, open = false) => `<details class="faq__item"${open ? ' open' : ''}>
+  <summary><span class="faq__n">${pad(n)}</span><span class="faq__q">${f.q}</span><span class="faq__icon" aria-hidden="true"></span></summary>
+  <div class="faq__a"><p>${f.a}</p></div>
+</details>`;
+
+// Liste simple (page Commander)
 export function faq() {
-  return FAQ.map(
-    (f) => `<details class="faq__item reveal-up"><summary>${f.q}<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>${f.a}</p></div></details>`,
-  ).join('');
+  return FAQ.map((f, i) => faqItem(f, i + 1)).join('');
+}
+
+// Page FAQ : questions classées par thème, sommaire, carte de contact et données structurées
+export function faqPage() {
+  let n = 0;
+  const groups = FAQ_GROUPS.map((g) => {
+    const items = FAQ.filter((f) => f.group === g.id)
+      .map((f) => faqItem(f, ++n, n === 1))
+      .join('');
+    return `<section class="faq-group" id="${g.id}" aria-labelledby="faq-${g.id}">
+  <header class="faq-group__head"><h2 class="display h3" id="faq-${g.id}">${g.title}</h2><p>${g.text}</p></header>
+  <div class="faq__list">${items}</div>
+</section>`;
+  }).join('');
+  const nav = FAQ_GROUPS.map((g) => `<li><a href="#${g.id}"><span>${g.title}</span><sup>${FAQ.filter((f) => f.group === g.id).length}</sup></a></li>`).join('');
+  const strip = (h) => h.replace(/<[^>]+>/g, '');
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })),
+  };
+  return `<div class="faq-layout">
+  <aside class="faq-aside">
+    <nav class="faq-nav" aria-label="Thèmes"><p class="eyebrow">Thèmes</p><ul>${nav}</ul></nav>
+    <div class="faq-card">
+      <div class="faq-card__media">${img('gateau-birthday-queen', 'Gâteau Birthday Queen', '320px')}</div>
+      <p class="faq-card__title">Une autre question ?</p>
+      <p>Jihene vous répond personnellement, en moins de 24 heures.</p>
+      <a class="btn btn--light" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">${ICONS.whatsapp}WhatsApp</a>
+      <a class="faq-card__link link-line" href="/contact/">Toutes nos coordonnées</a>
+    </div>
+  </aside>
+  <div class="faq-main">${groups}</div>
+</div>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
 }
 
 export function promises() {

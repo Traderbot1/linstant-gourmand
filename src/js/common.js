@@ -222,6 +222,38 @@ function initTransitions() {
   });
 }
 
+// FAQ : ouverture et fermeture animées (une question ouverte à la fois par liste)
+function initFaq() {
+  document.querySelectorAll('.faq__item').forEach((item) => {
+    const summary = item.querySelector('summary');
+    const body = item.querySelector('.faq__a');
+    summary.addEventListener('click', (e) => {
+      if (reducedMotion) return;
+      e.preventDefault();
+      if (item.open) {
+        gsap.to(body, { height: 0, duration: 0.45, ease: 'power2.inOut', onComplete: () => { item.open = false; gsap.set(body, { clearProps: 'height' }); ScrollTrigger.refresh(); } });
+        return;
+      }
+      item.parentElement.querySelectorAll('.faq__item[open]').forEach((o) => o !== item && o.querySelector('summary').click());
+      item.open = true;
+      gsap.fromTo(body, { height: 0 }, { height: 'auto', duration: 0.6, ease: 'expo.out', onComplete: () => ScrollTrigger.refresh() });
+      gsap.fromTo(body.firstElementChild, { y: 12, opacity: 0 }, { y: 0, opacity: 0.82, duration: 0.6, ease: 'expo.out' });
+    });
+  });
+  // Sommaire de la page FAQ : thème en cours surligné
+  const links = [...document.querySelectorAll('.faq-nav a')];
+  links.forEach((a) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    ScrollTrigger.create({
+      trigger: target,
+      start: 'top 45%',
+      end: 'bottom 45%',
+      onToggle: (self) => self.isActive && links.forEach((l) => l.classList.toggle('is-active', l === a)),
+    });
+  });
+}
+
 // Apparitions au scroll
 function initReveals() {
   if (reducedMotion) {
@@ -286,6 +318,7 @@ export function initCommon() {
   initMagnetic();
   initTransitions();
   initReveals();
+  initFaq();
   initSeals();
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 }
