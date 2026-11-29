@@ -52,7 +52,7 @@ export const OG_PAGES = {
     description: 'Mariages, anniversaires, baptêmes, Ramadan & Aïd, événements professionnels : gâteaux, buffets salés, douceurs et jus frais sur commande.',
     eyebrow: 'Événements',
     heading: 'Vos moments, sublimés',
-    photo: 'sale-buffet-festif',
+    photo: 'event-anniversaire-mohamed',
   },
   avis: {
     path: '/avis/',

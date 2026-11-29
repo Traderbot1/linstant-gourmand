@@ -207,12 +207,46 @@ export const EVENTS = {
     ['Les douceurs tunisiennes', 'Mignardises, verrines et coffrets à offrir à vos invités.', '/creations/tunisiennes/'],
     ['Les jus frais', 'En carafe ou au verre, pour accompagner la fête.', '/creations/jus/'],
   ],
-  photos: [
-    ['sale-buffet-festif', 'Buffet d’anniversaire autour du gâteau Maison de luxe'],
-    ['sale-buffet-jardin', 'Buffet de réception en plein air'],
-    ['sale-grand-buffet', 'Grand buffet de bouchées et mini burgers'],
-    ['sale-plateau-jardin', 'Plateau de réception sur table fleurie'],
-    ['gateau-maison-de-luxe', 'Gâteau d’anniversaire Maison de luxe'],
-    ['sale-plateau-signature', 'Plateau signature pour une réception'],
+  // Vitrine en haut de page : tables complètes (gâteau, salé, jus)
+  hero: [
+    ['event-anniversaire-mohamed', 'Anniversaire de Mohamed', 'Gâteau village, bouchées salées et wraps'],
+    ['event-bienvenue-amir', 'Bienvenue Amir', 'Gâteau toile de Jouy, verrines, mini burgers et feuilletés'],
+    ['event-anniversaire-pat-patrouille', 'Anniversaire Pat’ Patrouille', 'Gâteau à thème, fricassés, pizzas et jus maison'],
+  ],
+  // Galerie par événement : la première photo est mise en avant
+  stories: [
+    {
+      title: 'Pique-nique au parc',
+      text: 'Une table de printemps au bord de l’eau : verrines, feuilletés, cake chocolat, cupcakes de Pâques et jus frais en bouteille.',
+      tags: ['Sucré', 'Salé', 'Jus frais'],
+      photos: [
+        ['event-pique-nique-table', 'Table de pique-nique avec jus frais, bouchées et cake'],
+        ['event-pique-nique-parc', 'Buffet dressé au parc'],
+        ['event-pique-nique-verrines', 'Verrines aux fruits rouges et au chocolat'],
+        ['event-pique-nique-feuilletes', 'Feuilletés à la pistache'],
+        ['event-pique-nique-cake', 'Cake au chocolat croustillant'],
+        ['event-cupcakes-paques', 'Cupcakes de Pâques'],
+      ],
+    },
+    {
+      title: 'Mariage champêtre',
+      text: 'Un mariage en plein air sur une longue table de bois : gâteau des mariés, plateaux de bouchées salées et mignardises.',
+      tags: ['Gâteau', 'Salé', 'Mignardises'],
+      photos: [
+        ['event-mariage-champetre', 'Gâteau des mariés et mignardises'],
+        ['event-longue-table', 'Longue table de réception'],
+        ['event-plateau-bouchees', 'Plateau de bouchées salées'],
+        ['event-carres-dores', 'Carrés salés sur plateau doré'],
+      ],
+    },
+    {
+      title: 'Réception élégante',
+      text: 'Des présentoirs en escalier pour une réception chic : éclairs salés, tartelettes, cornets et bouchées croustillantes.',
+      tags: ['Salé', 'Présentation'],
+      photos: [
+        ['event-presentoir-sale', 'Présentoir d’éclairs et tartelettes salés'],
+        ['event-presentoir-bouchees', 'Présentoir de bouchées et verrines'],
+      ],
+    },
   ],
 };

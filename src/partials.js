@@ -442,11 +442,42 @@ export function eventOffer() {
     .join('')}</ul>`;
 }
 
-export function eventGallery() {
-  return `<div class="event-gallery">${EVENTS.photos
-    .filter(([name]) => hasImage(name))
-    .map(([name, alt], i) => `<figure class="event-photo reveal-up${i === 0 ? ' event-photo--wide' : ''}">${img(name, alt, '(max-width: 760px) 92vw, 45vw')}<figcaption>${alt}</figcaption></figure>`)
-    .join('')}</div>`;
+// Vitrine en haut de la page Événements : trois tables complètes
+export function eventHero() {
+  const [main, ...side] = EVENTS.hero.filter(([n]) => hasImage(n));
+  const card = ([name, title, caption], cls, sizes) => `<figure class="ev-card ${cls}">
+  ${img(name, `${title} — ${caption}`, sizes, 'loading="eager" fetchpriority="high"')}
+  <figcaption><b>${title}</b><span>${caption}</span></figcaption>
+</figure>`;
+  return `<div class="ev-hero__grid">
+  ${card(main, 'ev-card--main', '(max-width: 760px) 92vw, 58vw')}
+  <div class="ev-hero__side">${side.map((e) => card(e, '', '(max-width: 760px) 92vw, 30vw')).join('')}</div>
+</div>`;
+}
+
+// Un bloc par événement : texte + mosaïque de photos (cliquables)
+export function eventStories() {
+  return EVENTS.stories
+    .map((st, i) => {
+      const photos = st.photos.filter(([n]) => hasImage(n));
+      if (!photos.length) return '';
+      const tiles = photos
+        .map(
+          ([name, alt], k) =>
+            `<button class="ev-tile${k === 0 ? ' ev-tile--main' : ''}" type="button" data-full="/img/${name}-1400.webp" data-alt="${esc(alt)}" data-cursor="Voir">${img(name, alt, k === 0 ? '(max-width: 760px) 92vw, 40vw' : '(max-width: 760px) 45vw, 20vw').replace('loading="lazy"', '')}</button>`,
+        )
+        .join('');
+      return `<article class="ev-story${i % 2 ? ' ev-story--flip' : ''}">
+  <div class="ev-story__text reveal-up">
+    <span class="ev-story__n">${pad(i + 1)}</span>
+    <h3 class="display h3">${st.title}</h3>
+    <p>${st.text}</p>
+    <ul class="ev-story__tags">${st.tags.map((t) => `<li>${t}</li>`).join('')}</ul>
+  </div>
+  <div class="ev-story__grid ev-story__grid--${Math.min(photos.length, 7)}">${tiles}</div>
+</article>`;
+    })
+    .join('');
 }
 
 // ─── Avis clients ───

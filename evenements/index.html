@@ -15,23 +15,37 @@
   <body data-page="evenements">
     <!--@header-->
     <main id="main">
-      <section class="page-hero" data-header-theme="dark">
+      <section class="ev-hero" data-header-theme="dark">
         <div class="page-hero__mono" aria-hidden="true"><!--@monogram--></div>
-        <div class="page-hero__seal"><!--@seal:light--></div>
-        <div class="wrap" style="position: relative">
-          <p class="eyebrow">Événements</p>
-          <h1 class="display h1" data-split>Vos moments, <span class="script">sublimés</span></h1>
-          <p class="lead reveal-up">Du gâteau signature au buffet complet, L’instant Gourmand accompagne vos célébrations privées et professionnelles, avec le même soin du détail.</p>
+        <div class="wrap ev-hero__inner">
+          <div class="ev-hero__text">
+            <p class="eyebrow">Événements</p>
+            <h1 class="display h1" data-split>Vos moments, <span class="script">sublimés</span></h1>
+            <p class="lead reveal-up">Gâteau signature, buffet salé, douceurs et jus frais : L’instant Gourmand compose des tables complètes pour vos célébrations privées et professionnelles.</p>
+            <div class="ev-hero__ctas reveal-up">
+              <a class="btn btn--light" href="/commander/" data-magnetic>Organiser mon événement <svg class="btn__arrow" viewBox="0 0 16 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
+              <a class="btn btn--ghost" href="#galerie" data-magnetic>Voir nos événements</a>
+            </div>
+          </div>
+          <!--@eventHero-->
         </div>
       </section>
-      <section class="section" data-header-theme="light">
+
+      <section class="section" id="galerie" data-header-theme="light">
+        <div class="wrap">
+          <div class="section__head"><div><p class="eyebrow">En images</p><h2 class="display h2" data-split>Nos derniers <span class="script">événements</span></h2></div><p class="muted" style="max-width: 26em; margin: 0">Cliquez sur une photo pour l’agrandir.</p></div>
+          <!--@eventStories-->
+        </div>
+      </section>
+
+      <section class="section section--soft" data-header-theme="light">
         <div class="wrap">
           <div class="section__head"><div><p class="eyebrow">Pour chaque occasion</p><h2 class="display h2" data-split>Ce que nous célébrons</h2></div></div>
           <!--@eventTypes-->
         </div>
       </section>
 
-      <section class="section section--soft" data-header-theme="light">
+      <section class="section" data-header-theme="light">
         <div class="wrap event-split">
           <div>
             <p class="eyebrow" style="color: var(--cacao)">Notre offre</p>
@@ -42,12 +56,6 @@
         </div>
       </section>
 
-      <section class="section" data-header-theme="light">
-        <div class="wrap">
-          <div class="section__head"><div><p class="eyebrow">En images</p><h2 class="display h2" data-split>Nos derniers événements</h2></div><p class="muted" style="max-width: 26em; margin: 0">De nouvelles photos de nos réceptions arrivent bientôt.</p></div>
-          <!--@eventGallery-->
-        </div>
-      </section>
       <section class="section section--dark cta" data-header-theme="dark">
         <div class="wrap">
           <p class="eyebrow" style="color: var(--nude)">Votre projet</p>
@@ -60,7 +68,14 @@
         </div>
       </section>
     </main>
+    <dialog class="ev-lightbox" aria-label="Photo agrandie">
+      <img alt="" />
+      <p class="ev-lightbox__cap"></p>
+      <button class="ev-lightbox__close" type="button" aria-label="Fermer">×</button>
+      <button class="ev-lightbox__nav ev-lightbox__nav--prev" type="button" aria-label="Photo précédente">←</button>
+      <button class="ev-lightbox__nav ev-lightbox__nav--next" type="button" aria-label="Photo suivante">→</button>
+    </dialog>
     <!--@footer-->
-    <script type="module" src="/src/js/page.js"></script>
+    <script type="module" src="/src/js/evenements.js"></script>
   </body>
 </html>

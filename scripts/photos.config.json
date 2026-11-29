@@ -26,6 +26,68 @@
     },
     "gateau-i-love-you": {
       "logo": "bottom-right"
+    },
+    "event-presentoir-sale": {
+      "logo": "none"
+    },
+    "event-presentoir-bouchees": {
+      "logo": "none"
+    },
+    "event-anniversaire-mohamed": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-bienvenue-amir": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-anniversaire-pat-patrouille": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-pique-nique-table": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-pique-nique-parc": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-pique-nique-buffet": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-pique-nique-verrines": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-pique-nique-feuilletes": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-pique-nique-cake": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-cupcakes-paques": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-mariage-champetre": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-longue-table": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-plateau-bouchees": {
+      "logo": "top-right",
+      "logoScale": 0.2
+    },
+    "event-carres-dores": {
+      "logo": "top-right",
+      "logoScale": 0.2
     }
   }
 }

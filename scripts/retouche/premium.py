@@ -74,6 +74,26 @@ JOBS = {
     'tunis-douceurs-rose': (T + '20260619_103811.jpg', lambda im: box(im, .08, .28, .84, .82), {'wb': 1, 'bright': 1}),
     'tunis-carres-cacao': (T + '20260619_103818.jpg', lambda im: box(im, .04, .33, .88, .89), {'wb': 1, 'bright': 1}),
 }
+E = 'events/'
+EV = {'wb': 1}
+JOBS.update({
+    'event-anniversaire-mohamed': (E + 'Screenshot_20261117_214515_Gallery.jpg', lambda im: frac(im, r=0.035, b=0.21), {}),
+    'event-bienvenue-amir': (E + 'b0c5d8f2-15ab-43a8-b643-1afac07657f4.jpg', None, {}),
+    'event-anniversaire-pat-patrouille': (E + '20260923_201725.jpg', lambda im: frac(im, t=0.14), EV),
+    'event-pique-nique-table': (E + '20260418_111540.jpg', None, EV),
+    'event-pique-nique-parc': (E + '20260418_111630.jpg', None, EV),
+    'event-pique-nique-buffet': (E + '20260418_111349.jpg', None, EV),
+    'event-pique-nique-verrines': (E + '20260418_111502.jpg', None, EV),
+    'event-pique-nique-feuilletes': (E + '20260418_111404.jpg', None, EV),
+    'event-pique-nique-cake': (E + '20260418_111428.jpg', None, EV),
+    'event-cupcakes-paques': (E + '20260418_111616.jpg', None, EV),
+    'event-mariage-champetre': (E + '504792177_10164455708505559_1544745049794614660_n.jpg', None, {}),
+    'event-longue-table': (E + '505463046_10164455708155559_1009176333613235136_n.jpg', None, {}),
+    'event-plateau-bouchees': (E + '506108906_10164455707950559_8307937982284660292_n.jpg', None, {}),
+    'event-carres-dores': (E + '500685069_10164455707740559_7299976918664805119_n.jpg', None, {}),
+    'event-presentoir-sale': (E + 'IMG-20260511-WA0003.jpg', None, {}),
+    'event-presentoir-bouchees': (E + 'IMG-20260511-WA0004.jpg', None, {}),
+})
 NAMES = ['coffret-bordeaux', 'tunis-baklava-pistache', 'coffret-blanc', 'coffret-prestige', None, 'tunis-pops-ramadan', 'coffret-rose',
          'tunis-carres-chocolat-pistache', 'tunis-presentoir-dore', 'tunis-nids-pistache', 'tunis-gateau-ramadan-mubarak', 'tunis-coupes-pralinees',
          'tunis-verrines-pistache', 'tunis-assortiment-mignardises', 'tunis-sables-confiture', 'tunis-coupes-fruitees', 'tunis-biscuits-aid',
