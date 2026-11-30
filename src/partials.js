@@ -268,8 +268,11 @@ export function gallery(id) {
     .map(
       (c) => `<button class="card reveal-up" type="button" data-id="${c.id}" data-tag="${slug(c.tag)}" data-img="${hasImage(c.image) ? c.image : ''}" data-cursor="Voir">
   <div class="card__media">${media(c)}<span class="card__tag">${c.tag}</span></div>
-  <h3 class="card__title">${c.title}</h3>
-  <p class="card__desc">${c.description}</p>
+  <div class="card__body">
+    <h3 class="card__title">${c.title}</h3>
+    <p class="card__desc">${c.description}</p>
+    <span class="card__more">Voir la création ${ARROW}</span>
+  </div>
 </button>`,
     )
     .join('');
