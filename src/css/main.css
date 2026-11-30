@@ -899,7 +899,7 @@ button {
   translate: -50% -42%;
   width: min(380px, 60vw);
   aspect-ratio: 3 / 4;
-  border-radius: 999px 999px 24px 24px;
+  border-radius: 24px;
   object-fit: cover;
   z-index: 2;
 }
@@ -965,7 +965,7 @@ button {
 .cat__media {
   position: relative;
   aspect-ratio: 4 / 5;
-  border-radius: 999px 999px 18px 18px;
+  border-radius: 18px;
   overflow: hidden;
   background: #fff;
   isolation: isolate;
@@ -1085,7 +1085,7 @@ button {
   display: block;
   position: relative;
   height: min(58vh, 560px);
-  border-radius: 999px 999px 20px 20px;
+  border-radius: 20px;
   overflow: hidden;
   background: #fff;
 }
@@ -1161,7 +1161,7 @@ button {
 }
 .atelier__img {
   position: absolute;
-  border-radius: 999px 999px 18px 18px;
+  border-radius: 18px;
   overflow: hidden;
   background: #fff;
   box-shadow: 0 50px 90px -40px rgba(76, 18, 18, 0.5);
@@ -1598,7 +1598,7 @@ button {
   background: #fff;
 }
 .card:nth-child(3n + 1) .card__media {
-  border-radius: 999px 999px 20px 20px;
+  border-radius: 20px;
 }
 .card__media img {
   width: 100%;
@@ -1625,11 +1625,7 @@ button {
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
-.card:nth-child(3n + 1) .card__tag {
-  left: 50%;
-  translate: -50% 0;
-  top: 22px; /* en haut de l'arche : le bas de la photo porte le logo */
-}
+
 .card__title {
   font-family: var(--ff-display);
   font-size: clamp(1.6rem, 2.2vw, 2.2rem);
@@ -2770,7 +2766,7 @@ button {
 }
 .flavor {
   padding: clamp(28px, 3vw, 40px);
-  border-radius: 999px 999px 24px 24px;
+  border-radius: 24px;
   background: var(--creme-2);
   box-shadow: inset 0 0 0 1px rgba(76, 18, 18, 0.08);
 }
@@ -3017,16 +3013,16 @@ button {
 }
 .faq-card {
   padding: 26px;
-  border-radius: 999px 999px 24px 24px;
+  border-radius: 24px;
   background: var(--bordeaux-900);
   color: var(--creme);
   text-align: center;
 }
 .faq-card__media {
-  width: 140px;
-  aspect-ratio: 1;
-  margin: 10px auto 18px;
-  border-radius: 50%;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0 0 18px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 0 0 4px rgba(242, 213, 154, 0.35);
 }

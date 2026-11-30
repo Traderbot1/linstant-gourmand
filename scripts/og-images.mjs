@@ -43,10 +43,10 @@ body { width: 1200px; height: 630px; overflow: hidden; position: relative; color
 h1 { font-family: Italiana, serif; font-weight: 400; font-size: ${heading.length > 22 ? 70 : 84}px; line-height: 1.02; margin: 22px 0 16px; }
 .script { font-family: Pinyon, cursive; font-size: 42px; color: #f2d59a; }
 .foot { margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(251,239,220,.22); display: flex; justify-content: space-between; font-size: 16px; letter-spacing: .24em; text-transform: uppercase; color: #d1b6a5; }
-.arch { position: absolute; right: 72px; top: 48px; width: 380px; height: 534px; border-radius: 190px 190px 22px 22px; overflow: hidden;
+.arch { position: absolute; right: 72px; top: 48px; width: 380px; height: 534px; border-radius: 26px; overflow: hidden;
   box-shadow: 0 40px 80px -30px rgba(0,0,0,.6), 0 0 0 1px rgba(242,213,154,.55); background: #fbefdc; }
 .arch img { width: 100%; height: 100%; object-fit: cover; }
-.ring { position: absolute; right: 50px; top: 26px; width: 424px; height: 578px; border-radius: 212px 212px 34px 34px; border: 1px solid rgba(242,213,154,.35); }
+.ring { position: absolute; right: 50px; top: 26px; width: 424px; height: 578px; border-radius: 38px; border: 1px solid rgba(242,213,154,.35); }
 .seal { position: absolute; right: 392px; bottom: 54px; width: 128px; height: 128px; border-radius: 50%; background: #fbefdc; color: #4c1212; display: grid; place-items: center; box-shadow: 0 18px 40px -12px rgba(0,0,0,.55); }
 .seal .mono { width: 64px; height: auto; }
 .seal text { font-family: Tenor; }
