@@ -270,7 +270,7 @@ export function gallery(id) {
   <div class="card__media">${media(c)}<span class="card__tag">${c.tag}</span></div>
   <div class="card__body">
     <h3 class="card__title">${c.title}</h3>
-    <p class="card__desc">${c.description}</p>
+    ${c.description ? `<p class="card__desc">${c.description}</p>` : '<span class="card__desc"></span>'}
     <span class="card__more">Voir la création ${ARROW}</span>
   </div>
 </button>`,

@@ -85,6 +85,18 @@
     "event-carres-dores": {
       "logo": "top-right",
       "logoScale": 0.2
+    },
+    "jus-kiwi-banane": {
+      "logo": "none"
+    },
+    "jus-pistache": {
+      "logo": "none"
+    },
+    "jus-orange-banane": {
+      "logo": "none"
+    },
+    "jus-noisettes": {
+      "logo": "none"
     }
   }
 }

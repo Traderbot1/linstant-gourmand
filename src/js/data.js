@@ -111,10 +111,10 @@ export const CREATIONS = [
   { id: 'box-crevettes', title: 'Box zouza salée', category: 'sale', tag: 'Box & coffrets', description: 'Zouza salée garnie de thon, de saumon ou de crevettes.', image: 'sale-box-crevettes' },
 
   // Jus
-  { id: 'jus-rubis', title: 'Jus de fraise', category: 'jus', tag: 'Jus', description: 'Fraises pressées, servi frais en carafe ou au verre.', image: 'jus-rubis', featured: true },
-  { id: 'jus-soleil', title: 'Jus d’orange', category: 'jus', tag: 'Jus', description: 'Oranges pressées, servi frais en carafe ou au verre.', image: 'jus-soleil' },
-  { id: 'jus-orange-banane', title: 'Jus orange-banane', category: 'jus', tag: 'Jus', description: 'Orange pressée et banane, servi bien frais.', image: 'jus-orange-banane' },
-  { id: 'jus-kiwi-banane', title: 'Jus kiwi-banane', category: 'jus', tag: 'Jus', description: 'Kiwi et banane mixés, frais et onctueux.', image: 'jus-kiwi-banane', soon: true },
-  { id: 'jus-noisettes', title: 'Jus noisettes', category: 'jus', tag: 'Jus', description: 'Une boisson onctueuse et gourmande à la noisette.', image: 'jus-noisettes', soon: true },
-  { id: 'jus-pistache', title: 'Jus pistache', category: 'jus', tag: 'Jus', description: 'Une boisson onctueuse et parfumée à la pistache.', image: 'jus-pistache', soon: true },
+  { id: 'jus-rubis', title: 'Jus de fraise', category: 'jus', tag: 'Jus', description: '', image: 'jus-rubis', featured: true },
+  { id: 'jus-soleil', title: 'Citronnade', category: 'jus', tag: 'Jus', description: '', image: 'jus-soleil' },
+  { id: 'jus-orange-banane', title: 'Jus orange-banane', category: 'jus', tag: 'Jus', description: '', image: 'jus-orange-banane' },
+  { id: 'jus-kiwi-banane', title: 'Jus kiwi-banane', category: 'jus', tag: 'Jus', description: 'Kiwi et banane mixés, frais et onctueux.', image: 'jus-kiwi-banane' },
+  { id: 'jus-noisettes', title: 'Jus noisettes', category: 'jus', tag: 'Jus', description: 'Une boisson onctueuse et gourmande à la noisette.', image: 'jus-noisettes' },
+  { id: 'jus-pistache', title: 'Jus pistache', category: 'jus', tag: 'Jus', description: 'Une boisson onctueuse et parfumée à la pistache.', image: 'jus-pistache' },
 ];

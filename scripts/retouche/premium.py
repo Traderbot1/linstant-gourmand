@@ -109,6 +109,13 @@ JOBS.update({
     'trompe-loeil-framboise': (TR + 'framboise.webp', cut, {}),
     'trompe-loeil-mangue': (TR + 'mangue.webp', cut, {}),
 })
+J2 = 'jus2/'
+JOBS.update({
+    'jus-kiwi-banane': (J2 + 'kiwi-banane.webp', None, {}),
+    'jus-pistache': (J2 + 'pistache.webp', None, {}),
+    'jus-orange-banane': (J2 + 'orange-banane.webp', None, {}),
+    'jus-noisettes': (J2 + 'noisettes.webp', None, {}),
+})
 NAMES = ['coffret-bordeaux', 'tunis-baklava-pistache', 'coffret-blanc', 'coffret-prestige', None, 'tunis-pops-ramadan', 'coffret-rose',
          'tunis-carres-chocolat-pistache', 'tunis-presentoir-dore', 'tunis-nids-pistache', 'tunis-gateau-ramadan-mubarak', 'tunis-coupes-pralinees',
          'tunis-verrines-pistache', 'tunis-assortiment-mignardises', 'tunis-sables-confiture', 'tunis-coupes-fruitees', 'tunis-biscuits-aid',
