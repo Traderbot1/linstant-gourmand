@@ -94,6 +94,14 @@ JOBS.update({
     'event-presentoir-sale': (E + 'IMG-20260511-WA0003.jpg', None, {}),
     'event-presentoir-bouchees': (E + 'IMG-20260511-WA0004.jpg', None, {}),
 })
+V2 = 'v2/'
+JOBS.update({
+    'gateau-premiere-bougie': (V2 + 'G#U00e2teau pastel Janna a 1 an nouvelle version.png', None, {}),
+    'gateau-bienvenue-bebe': (V2 + 'Ga#U0302teau de bienvenue pour Amir nouvelle version.png', None, {}),
+    'gateau-ninja': (V2 + 'gateau ninja nouvelle version.jpg', None, {}),
+    'gateau-pat-patrouille': (V2 + 'pat patrouille nouvelle version.PNG', None, {}),
+    'gateau-maison-noel': (V2 + 'maison de noel nouvelle version.PNG', None, {}),
+})
 NAMES = ['coffret-bordeaux', 'tunis-baklava-pistache', 'coffret-blanc', 'coffret-prestige', None, 'tunis-pops-ramadan', 'coffret-rose',
          'tunis-carres-chocolat-pistache', 'tunis-presentoir-dore', 'tunis-nids-pistache', 'tunis-gateau-ramadan-mubarak', 'tunis-coupes-pralinees',
          'tunis-verrines-pistache', 'tunis-assortiment-mignardises', 'tunis-sables-confiture', 'tunis-coupes-fruitees', 'tunis-biscuits-aid',

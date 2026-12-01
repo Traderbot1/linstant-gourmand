@@ -31,7 +31,7 @@ export const CREATIONS = [
   { id: 'reine-des-neiges', title: 'Reine des neiges', category: 'gateaux', tag: 'Enfants', description: 'Princesse des glaces, flocons et étoiles en sucre.', image: 'gateau-reine-des-neiges' },
   { id: 'super-heros', title: 'Super-héros', category: 'gateaux', tag: 'Enfants', description: 'Gratte-ciel, toile d’araignée et héros masqué.', image: 'gateau-super-heros', featured: true },
   { id: 'train-des-animaux', title: 'Le train des animaux', category: 'gateaux', tag: 'Naissance', description: 'Locomotive, tronc en chocolat et petits wagons d’animaux.', image: 'gateau-train-des-animaux' },
-  { id: 'premiere-bougie', title: 'Première bougie', category: 'gateaux', tag: 'Enfants', description: 'Style vintage, crème et rubans roses pour fêter un premier anniversaire.', image: 'gateau-premiere-bougie' },
+  { id: 'premiere-bougie', title: 'Première bougie', category: 'gateaux', tag: 'Enfants', description: 'Crème pastel jaune, nœuds roses et perles sucrées pour fêter une première année.', image: 'gateau-premiere-bougie' },
   { id: 'baby', title: 'Baby', category: 'gateaux', tag: 'Naissance', description: 'Cubes « BABY », ourson et sphères chocolat pour une baby shower.', image: 'gateau-baby', featured: true },
   { id: 'pat-patrouille-rose', title: 'Pat’ Patrouille rose', category: 'gateaux', tag: 'Enfants', description: 'Rose bonbon, os en sucre et petite héroïne volante.', image: 'gateau-pat-patrouille-rose' },
   { id: 'i-love-you', title: 'I Love You', category: 'gateaux', tag: 'Amour', description: 'Petits amoureux et lettre d’amour sur un gâteau rouge.', image: 'gateau-i-love-you' },
