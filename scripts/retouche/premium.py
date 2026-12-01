@@ -102,6 +102,13 @@ JOBS.update({
     'gateau-pat-patrouille': (V2 + 'pat patrouille nouvelle version.PNG', None, {}),
     'gateau-maison-noel': (V2 + 'maison de noel nouvelle version.PNG', None, {}),
 })
+TR = 'trompe2/'
+cut = lambda im: im.crop((28, 28, im.width - 28, im.height - 28))  # coins arrondis de la capture
+JOBS.update({
+    'trompe-loeil-pistache': (TR + 'pistache.webp', cut, {}),
+    'trompe-loeil-framboise': (TR + 'framboise.webp', cut, {}),
+    'trompe-loeil-mangue': (TR + 'mangue.webp', cut, {}),
+})
 NAMES = ['coffret-bordeaux', 'tunis-baklava-pistache', 'coffret-blanc', 'coffret-prestige', None, 'tunis-pops-ramadan', 'coffret-rose',
          'tunis-carres-chocolat-pistache', 'tunis-presentoir-dore', 'tunis-nids-pistache', 'tunis-gateau-ramadan-mubarak', 'tunis-coupes-pralinees',
          'tunis-verrines-pistache', 'tunis-assortiment-mignardises', 'tunis-sables-confiture', 'tunis-coupes-fruitees', 'tunis-biscuits-aid',

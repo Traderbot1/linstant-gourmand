@@ -41,7 +41,6 @@ export const CREATIONS = [
   { id: 'bento-couronne-perles', title: 'Couronne de perles', category: 'bento', tag: 'Bento', description: 'Velours prune, perles nacrées et couronne dorée : un petit gâteau de reine.', image: 'bento-couronne-perles', featured: true },
   { id: 'bento-bleu-nuit', title: 'Bleu nuit', category: 'bento', tag: 'Bento', description: 'Fleur de velours bleu nuit et plaque au message personnalisé.', image: 'bento-bleu-nuit' },
   { id: 'bento-nuage-blanc', title: 'Nuage blanc', category: 'bento', tag: 'Bento', description: 'Nuage de velours blanc, chiffres bleu nuit et médaillon « Happy Birthday ».', image: 'bento-nuage-blanc' },
-  { id: 'bento-birthday-princess', title: 'Birthday Princess', category: 'bento', tag: 'Bento', description: 'Couronne de velours blanc et médaillon sablé gravé « Happy Birthday Princess ».', image: 'bento-birthday-princess', featured: true },
   { id: 'bento-princesse-bougie', title: 'Douceur princesse', category: 'bento', tag: 'Bento', description: 'Le bento velours blanc et son médaillon sablé, sur disque doré.', image: 'bento-princesse-bougie' },
   { id: 'omra', title: 'Omra Makboula', category: 'bento', tag: 'Bento', description: 'Mosquée et chapelet en chocolat, message en calligraphie arabe.', image: 'gateau-omra' },
 
@@ -64,9 +63,9 @@ export const CREATIONS = [
     image: 'trompe-loeil-cafe',
   },
 
-  { id: 'trompe-loeil-mangue', title: 'Mangue', category: 'trompe-loeil', tag: 'Trompe-l’œil signature', description: 'Une mangue plus vraie que nature : coque veloutée, cœur fruité et ensoleillé.', image: 'trompe-loeil-mangue', soon: true },
-  { id: 'trompe-loeil-framboise', title: 'Framboise', category: 'trompe-loeil', tag: 'Trompe-l’œil signature', description: 'Une framboise géante en trompe-l’œil, cœur fruité et acidulé.', image: 'trompe-loeil-framboise', soon: true },
-  { id: 'trompe-loeil-pistache', title: 'Pistache', category: 'trompe-loeil', tag: 'Trompe-l’œil signature', description: 'Une pistache en trompe-l’œil, cœur fondant à la pistache.', image: 'trompe-loeil-pistache', soon: true },
+  { id: 'trompe-loeil-mangue', title: 'Mangue', category: 'trompe-loeil', tag: 'Trompe-l’œil signature', description: 'Une mangue plus vraie que nature : coque veloutée, cœur fruité et ensoleillé.', image: 'trompe-loeil-mangue' },
+  { id: 'trompe-loeil-framboise', title: 'Framboise', category: 'trompe-loeil', tag: 'Trompe-l’œil signature', description: 'Une framboise géante en trompe-l’œil, cœur fruité et acidulé.', image: 'trompe-loeil-framboise' },
+  { id: 'trompe-loeil-pistache', title: 'Pistache', category: 'trompe-loeil', tag: 'Trompe-l’œil signature', description: 'Une pistache en trompe-l’œil, cœur fondant à la pistache.', image: 'trompe-loeil-pistache' },
 
   // Douceurs tunisiennes
   { id: 'gateau-bourgeois', title: 'Le Bourgeois — L’élégance en trois couches', category: 'tunisiennes', tag: 'Gâteaux & tartes', description: 'Succombez à notre gâteau Bourgeois, une création raffinée qui marie parfaitement amande, noisette et pistache dans un équilibre de saveurs irrésistible.', image: 'tunis-gateau-ramadan-mubarak', featured: true },
