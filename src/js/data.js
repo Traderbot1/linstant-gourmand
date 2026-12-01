@@ -114,7 +114,7 @@ export const CREATIONS = [
   { id: 'jus-rubis', title: 'Jus de fraise', category: 'jus', tag: 'Jus', description: '', image: 'jus-rubis', featured: true },
   { id: 'jus-soleil', title: 'Citronnade', category: 'jus', tag: 'Jus', description: '', image: 'jus-soleil' },
   { id: 'jus-orange-banane', title: 'Jus orange-banane', category: 'jus', tag: 'Jus', description: '', image: 'jus-orange-banane' },
-  { id: 'jus-kiwi-banane', title: 'Jus kiwi-banane', category: 'jus', tag: 'Jus', description: 'Kiwi et banane mixés, frais et onctueux.', image: 'jus-kiwi-banane' },
-  { id: 'jus-noisettes', title: 'Jus noisettes', category: 'jus', tag: 'Jus', description: 'Une boisson onctueuse et gourmande à la noisette.', image: 'jus-noisettes' },
-  { id: 'jus-pistache', title: 'Jus pistache', category: 'jus', tag: 'Jus', description: 'Une boisson onctueuse et parfumée à la pistache.', image: 'jus-pistache' },
+  { id: 'jus-kiwi-banane', title: 'Jus kiwi-banane', category: 'jus', tag: 'Jus', description: '', image: 'jus-kiwi-banane' },
+  { id: 'jus-noisettes', title: 'Jus noisettes', category: 'jus', tag: 'Jus', description: '', image: 'jus-noisettes' },
+  { id: 'jus-pistache', title: 'Jus pistache', category: 'jus', tag: 'Jus', description: '', image: 'jus-pistache' },
 ];
