@@ -33,7 +33,8 @@ const partials = () => ({
       (f) => !existsSync(resolve(root, 'public/img', f)),
     );
     if (missing.length) throw new Error(`Photo(s) introuvable(s) dans ${ctx.filename} : ${missing.join(', ')}`);
-    return out;
+    // Photos écrites en dur dans les pages : on ajoute aussi l'empreinte du contenu (?v=…)
+    return out.replace(/\/img\/([\w.-]+)-(800|1400)\.webp(?!\?v=)/g, (m, name, w) => P.imgUrl(name, w));
   },
   handleHotUpdate({ file, server }) {
     if (/\/src\/(partials\.js|js\/config\.js|js\/data\.js|templates\/)/.test(file)) server.restart();

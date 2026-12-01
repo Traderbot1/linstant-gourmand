@@ -54,7 +54,7 @@ function fill(card) {
   const image = card.dataset.img;
   lbImg.hidden = !image;
   lbMono.hidden = !!image;
-  if (image) lbImg.src = `/img/${image}-1400.webp`;
+  if (image) lbImg.src = image; // adresse complète, avec empreinte (partials.js)
   lbImg.alt = c.title;
   lb.querySelector('[data-lb-cat]').textContent = cat ? cat.title : '';
   lb.querySelector('#lb-title').textContent = c.title;

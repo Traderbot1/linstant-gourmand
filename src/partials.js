@@ -1,5 +1,6 @@
 // Gabarits HTML partagés, injectés au build par le plugin Vite (vite.config.js).
 // Tout est rendu en HTML statique : bon pour le référencement et le chargement.
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { CATEGORIES, CONTACT, EVENTS, FAQ, FAQ_GROUPS, FLAVORS, OCCASIONS, TESTIMONIALS } from './js/config.js';
 import { CREATIONS as ALL_CREATIONS } from './js/data.js';
@@ -32,8 +33,16 @@ const tel = () => CONTACT.phone.replace(/\s/g, '');
 // Une photo n'est affichée que si ses fichiers existent dans public/img/.
 export const hasImage = (name) => !!name && existsSync(new URL(`../public/img/${name}-800.webp`, import.meta.url));
 
+// Adresse d'une photo avec une empreinte de son contenu (?v=…) : quand une photo est remplacée,
+// son adresse change et les navigateurs la rechargent au lieu d'afficher l'ancienne en cache.
+export function imgUrl(name, w) {
+  const file = new URL(`../public/img/${name}-${w}.webp`, import.meta.url);
+  const v = existsSync(file) ? createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8) : '0';
+  return `/img/${name}-${w}.webp?v=${v}`;
+}
+
 export function img(name, alt, sizes = '(max-width: 760px) 90vw, 33vw', extra = '') {
-  return `<img src="/img/${name}-800.webp" srcset="/img/${name}-800.webp 800w, /img/${name}-1400.webp 1400w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>`;
+  return `<img src="${imgUrl(name, 800)}" srcset="${imgUrl(name, 800)} 800w, ${imgUrl(name, 1400)} 1400w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>`;
 }
 
 const monoTile = (soon = false) => `<div class="mono-tile${soon ? ' mono-tile--soon' : ''}" aria-hidden="true">${svg('monogram')}</div>`;
@@ -266,7 +275,7 @@ export function gallery(id) {
   }
   return list
     .map(
-      (c) => `<button class="card reveal-up" type="button" data-id="${c.id}" data-tag="${slug(c.tag)}" data-img="${hasImage(c.image) ? c.image : ''}" data-cursor="Voir">
+      (c) => `<button class="card reveal-up" type="button" data-id="${c.id}" data-tag="${slug(c.tag)}" data-img="${hasImage(c.image) ? imgUrl(c.image, 1400) : ''}" data-cursor="Voir">
   <div class="card__media">${media(c)}<span class="card__tag">${c.tag}</span></div>
   <div class="card__body">
     <h3 class="card__title">${c.title}</h3>
@@ -467,7 +476,7 @@ export function eventStories() {
       const tiles = photos
         .map(
           ([name, alt], k) =>
-            `<button class="ev-tile${k === 0 ? ' ev-tile--main' : ''}" type="button" data-full="/img/${name}-1400.webp" data-alt="${esc(alt)}" data-cursor="Voir">${img(name, alt, k === 0 ? '(max-width: 760px) 92vw, 40vw' : '(max-width: 760px) 45vw, 20vw').replace('loading="lazy"', '')}</button>`,
+            `<button class="ev-tile${k === 0 ? ' ev-tile--main' : ''}" type="button" data-full="${imgUrl(name, 1400)}" data-alt="${esc(alt)}" data-cursor="Voir">${img(name, alt, k === 0 ? '(max-width: 760px) 92vw, 40vw' : '(max-width: 760px) 45vw, 20vw').replace('loading="lazy"', '')}</button>`,
         )
         .join('');
       return `<article class="ev-story${i % 2 ? ' ev-story--flip' : ''}">
