@@ -29,18 +29,31 @@ async function photo(name, wmm, hmm, position = 'centre') {
 }
 
 const HERO = { w: 94, h: 124 };
-const TILE = { w: 41.3, h: 30.8 };
 const hero = await photo('bento-couronne-perles', HERO.w, HERO.h, 'centre');
+// Vignettes du verso : format portrait 4:5 pour montrer chaque produit en entier.
+// crop = zone [x, y, largeur, hauteur] de la photo source (px), au même ratio que la vignette.
+const TILE = { w: 41.3, img: 38.5 * 1.25 };
+async function tile(src, crop, out) {
+  const file = `${A}/${out}-tile.jpg`;
+  await sharp(src)
+    .extract({ left: crop[0], top: crop[1], width: crop[2], height: crop[3] })
+    .resize(px(38.5), px(TILE.img), { fit: 'cover', kernel: 'lanczos3' })
+    .sharpen({ sigma: 0.6 })
+    .jpeg({ quality: 94, chromaSubsampling: '4:4:4' })
+    .withMetadata({ density: DPI })
+    .toFile(file);
+  return file;
+}
 const tiles = [
-  ['gateau-bienvenue-bebe', 'Gâteaux', 'sur mesure'],
-  ['bento-nuage-blanc', 'Bento cakes', 'format cadeau'],
-  ['trompe-loeil-framboise', 'Trompe-l’<i class="oe">o</i>e' + 'il', 'signatures'],
-  ['tunis-presentoir-dore', 'Douceurs', 'tunisiennes'],
-  ['sale-plateau-signature', 'Salé', 'plateaux & buffets'],
-  ['jus-pistache', 'Jus', 'frais & maison'],
+  [`${REPO}/public/img/gateau-initiales-dorees-1400.webp`, [89, 0, 1142, 1428], 'Gâteaux', 'sur mesure'],
+  [`${REPO}/photos/bento-nuage-blanc.jpg`, [0, 110, 1337, 1671], 'Bento cakes', 'format cadeau'],
+  [`${REPO}/photos/trompe-loeil-framboise.jpg`, [61, 0, 1440, 1800], 'Trompe-l’<i class="oe">o</i>e' + 'il', 'signatures'],
+  [`${REPO}/photos/tunis-presentoir-dore.jpg`, [10, 0, 1440, 1800], 'Douceurs', 'tunisiennes'],
+  [`${REPO}/photos/sale-plateau-signature.jpg`, [153, 0, 1440, 1800], 'Salé', 'plateaux & buffets'],
+  [`${REPO}/photos/jus-kiwi-banane.jpg`, [2, 0, 1440, 1800], 'Jus', 'frais & maison'],
 ];
 const tileFiles = [];
-for (const [n] of tiles) tileFiles.push(await photo(n, TILE.w, TILE.h, n.startsWith('jus') ? 'centre' : 'centre'));
+for (const [src, crop] of tiles) tileFiles.push(await tile(src, crop, src.split('/').pop().split('.')[0]));
 
 // QR code vectoriel (bordeaux sur crème), correction M
 const qr = await QR.toString('https://linstantg.com', { type: 'svg', errorCorrectionLevel: 'M', margin: 0, color: { dark: '#4c1212', light: '#0000' } });
@@ -101,38 +114,36 @@ body{font-family:'Tenor Sans',sans-serif;-webkit-print-color-adjust:exact;print-
 .recto .foot b{font-weight:400;color:var(--gold2)}
 /* ───────── VERSO ───────── */
 .verso{background:var(--cr);color:var(--b9)}
-.verso .head{position:absolute;top:10.5mm;left:0;right:0;text-align:center}
-.verso .head .s{font-family:'Pinyon Script',cursive;font-size:17pt;color:var(--cacao);line-height:.95;display:block}
+.verso .head{position:absolute;top:9.6mm;left:0;right:0;text-align:center}
+.verso .head .s{font-family:'Pinyon Script',cursive;font-size:20pt;color:var(--cacao);letter-spacing:0;margin-right:1.2mm;vertical-align:.4mm}
 .verso .head h2{font-family:'Italiana',serif;font-weight:400;font-size:24pt;letter-spacing:.04em;line-height:1}
 .verso .head p{margin-top:1.6mm;font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--b7)}
-.grid{position:absolute;top:32mm;left:calc(50% - ${(3 * TILE.w + 2 * 4) / 2}mm);display:grid;grid-template-columns:repeat(3,${TILE.w}mm);gap:3.4mm 4mm}
+.grid{position:absolute;top:22mm;left:calc(50% - ${(3 * TILE.w + 2 * 4) / 2}mm);display:grid;grid-template-columns:repeat(3,${TILE.w}mm);gap:3.4mm 4mm}
 .tile{background:#fffaf3;padding:1.4mm 1.4mm 0;border-radius:2.4mm;box-shadow:0 .5mm 2mm rgba(76,18,18,.14)}
-.tile img{display:block;width:100%;height:${TILE.h - 2.8}mm;object-fit:cover;border-radius:1.6mm}
+.tile img{display:block;width:100%;height:${TILE.img}mm;object-fit:cover;border-radius:1.6mm}
 .tile .t{padding:1.5mm 0 1.7mm;text-align:center;line-height:1.05}
 .tile .t b{display:block;font-family:'Italiana',serif;font-weight:400;font-size:11.5pt;letter-spacing:.02em}
 .tile .t span{display:block;margin-top:.5mm;font-size:5.6pt;letter-spacing:.2em;text-transform:uppercase;color:var(--cacao)}
-.occ{position:absolute;top:118.4mm;left:12mm;right:12mm;text-align:center;font-size:6.9pt;letter-spacing:.06em;color:var(--b7)}
+.occ{position:absolute;top:146.6mm;left:12mm;right:12mm;text-align:center;font-size:6.9pt;letter-spacing:.06em;color:var(--b7)}
 
-.steps{position:absolute;top:125.8mm;left:12mm;right:12mm;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;text-align:center}
-.steps div{border-top:.25mm solid var(--gold);padding-top:1.6mm}
-.steps em{display:block;font-style:normal;font-family:'Italiana',serif;font-size:14pt;line-height:1;color:var(--gold)}
-.steps b{display:block;font-weight:400;font-size:7pt;letter-spacing:.16em;text-transform:uppercase;margin:.8mm 0 .6mm}
-.steps p{font-size:6.3pt;line-height:1.3;color:var(--b7)}
-.band{position:absolute;left:-4mm;right:-4mm;bottom:-4mm;height:72mm;background:radial-gradient(120% 140% at 30% 0%,#5a1818 0%,var(--b9) 55%,var(--b95) 100%);color:var(--cr)}
+.steps{position:absolute;top:151.4mm;left:12mm;right:12mm;text-align:center;font-size:6.3pt;letter-spacing:.16em;text-transform:uppercase;color:var(--b9)}
+.steps em{font-style:normal;font-family:'Italiana',serif;font-size:10pt;letter-spacing:0;color:var(--gold);margin:0 1.2mm 0 3.5mm;vertical-align:-.3mm}
+.steps em:first-child{margin-left:0}
+.band{position:absolute;left:-4mm;right:-4mm;bottom:-4mm;height:62.5mm;background:radial-gradient(120% 140% at 30% 0%,#5a1818 0%,var(--b9) 55%,var(--b95) 100%);color:var(--cr)}
 .band::before{content:'';position:absolute;left:0;right:0;top:0;height:.5mm;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.qr{position:absolute;left:16mm;top:8mm;width:31mm;text-align:center}
-.qr .box{background:var(--cr);border-radius:2.4mm;padding:2.2mm;width:31mm;height:31mm}
+.qr{position:absolute;left:16mm;top:7mm;width:28mm;text-align:center}
+.qr .box{background:var(--cr);border-radius:2.4mm;padding:2mm;width:28mm;height:28mm}
 .qr .box svg{display:block;width:100%;height:100%}
 .qr p{margin-top:1.8mm;font-size:5.6pt;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;color:var(--gold2)}
-.contact{position:absolute;left:54mm;right:16mm;top:7.5mm}
+.contact{position:absolute;left:51mm;right:16mm;top:6.5mm}
 .contact .cta{font-family:'Italiana',serif;font-size:17pt;line-height:1}
-.contact .cta2{font-family:'Pinyon Script',cursive;font-size:14pt;color:var(--gold);line-height:1;margin:.4mm 0 2.4mm}
+.contact .cta2{font-family:'Pinyon Script',cursive;font-size:14pt;color:var(--gold);line-height:1;margin:.4mm 0 1.8mm}
 .contact ul{list-style:none}
-.contact li{display:flex;align-items:center;gap:2mm;font-size:7.6pt;line-height:1;margin-bottom:1.75mm;letter-spacing:.02em}
+.contact li{display:flex;align-items:center;gap:2mm;font-size:7.6pt;line-height:1;margin-bottom:1.35mm;letter-spacing:.02em}
 .contact li svg{width:3.4mm;height:3.4mm;flex:none;color:var(--gold)}
 .contact li.big{font-size:10.5pt;letter-spacing:.06em}
 .contact li.big svg{width:4mm;height:4mm}
-.band .info{position:absolute;left:16mm;right:16mm;bottom:15mm;border-top:.2mm solid rgba(217,178,106,.45);padding-top:2mm;display:flex;justify-content:space-between;font-size:6.1pt;letter-spacing:.14em;text-transform:uppercase;color:var(--cr2)}
+.band .info{position:absolute;left:16mm;right:16mm;bottom:14mm;border-top:.2mm solid rgba(217,178,106,.45);padding-top:2mm;display:flex;justify-content:space-between;font-size:6.1pt;letter-spacing:.14em;text-transform:uppercase;color:var(--cr2)}
 .band .info b{font-weight:400;color:var(--gold2)}
 </style></head><body>
 
@@ -148,14 +159,10 @@ body{font-family:'Tenor Sans',sans-serif;-webkit-print-color-adjust:exact;print-
 </div></section>
 
 <section class="page verso"><i class="mk" style="left:1mm;top:1mm"></i><i class="mk" style="left:158.5mm;top:220.5mm"></i><div class="in">
-  <div class="head"><span class="s">Nos</span><h2>Créations</h2><p>Sucré, salé — fait maison, sur mesure</p></div>
-  <div class="grid">${tiles.map(([, t, s], i) => `<div class="tile"><img src="${url(tileFiles[i])}"><div class="t"><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>
+  <div class="head"><h2><span class="s">Nos</span>Créations</h2></div>
+  <div class="grid">${tiles.map(([, , t, s], i) => `<div class="tile"><img src="${url(tileFiles[i])}"><div class="t"><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>
   <p class="occ">Anniversaires<i class="dia"></i>Naissances<i class="dia"></i>Mariages<i class="dia"></i>Ramadan &amp; Aïd<i class="dia"></i>Buffets &amp; événements</p>
-  <div class="steps">
-    <div><em>01</em><b>Contactez-nous</b><p>WhatsApp, téléphone<br>ou linstantg.com</p></div>
-    <div><em>02</em><b>Personnalisez</b><p>Thème, parfums,<br>nombre de parts</p></div>
-    <div><em>03</em><b>Savourez</b><p>Retrait à l’atelier<br>à La Garenne-Colombes</p></div>
-  </div>
+  <p class="steps"><em>01</em>Contactez-nous<em>02</em>Personnalisez<em>03</em>Retrait à La Garenne-Colombes</p>
   <div class="band">
     <div class="qr"><div class="box">${qr}</div><p>Scannez &amp; commandez</p></div>
     <div class="contact">

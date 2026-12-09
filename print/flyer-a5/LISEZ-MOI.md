@@ -19,8 +19,9 @@
 - **Zone de sécurité :** tous les textes, le logo et le QR code sont au moins à 6 mm à l'intérieur de la ligne de coupe.
 - **Couleurs :** CMJN. Le PDF contient aussi une TrimBox et une BleedBox.
 - **Polices :** incorporées (Italiana, Tenor Sans, Pinyon Script), comme sur le site.
-- **Photos :** photos d'origine retouchées, sans filigrane, à 350 dpi à la taille d'impression.
-- **QR code :** testé, il ouvre https://linstantg.com. Il mesure 2,7 cm, au-dessus du minimum conseillé de 2,5 cm.
+- **Photos :** photos retouchées du site, 350 dpi minimum à la taille d'impression.
+  - Au verso, les vignettes sont en format portrait (4:5), recadrées une à une pour que chaque produit soit visible en entier.
+- **QR code :** testé, il ouvre https://linstantg.com. Il mesure 2,4 cm, une taille largement lisible pour un QR code aussi simple.
 
 ## Commander sur Vistaprint
 
