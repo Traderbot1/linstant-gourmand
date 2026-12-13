@@ -24,7 +24,7 @@ L'aperçu simule l'effet doré ; le vrai rendu dépend de la lumière et du papi
 | `carte-A5-dorure-recto-verso-CMJN.pdf` | **Fichier principal à importer.** Page 1 = recto, page 2 = verso. |
 | `carte-A5-dorure-recto-CMJN.pdf` / `-verso-CMJN.pdf` | Recto et verso séparés, si demandé. |
 | `dorure-masque-recto.pdf` | **Masque de dorure** vectoriel. Noir = doré, blanc = rien. Même taille que le recto, aligné au micron près. |
-| `dorure-masque-recto-1200dpi.png` | Même masque en image noir et blanc, 1200 dpi. |
+| `dorure-masque-recto-900dpi.png` | Même masque en image noir et blanc, 900 dpi. |
 | `dorure-calque-recto-600dpi.png` | Seulement les éléments dorés, en or sur fond transparent. Pour un import « par calque ». |
 | `carte-A5-dorure-*-300dpi.jpg` | Versions image, en secours. |
 | `apercu-dorure.png` | Aperçu de contrôle. Ne pas imprimer. |
@@ -54,7 +54,7 @@ L'aperçu simule l'effet doré ; le vrai rendu dépend de la lumière et du papi
    - sinon **Mat premium**.
 3. Importez `carte-A5-dorure-recto-verso-CMJN.pdf`.
 4. Vistaprint demande ensuite où mettre la dorure. Selon ce qu'il propose :
-   - **Fichier de dorure ou masque :** importez `dorure-masque-recto.pdf` ou `dorure-masque-recto-1200dpi.png`.
+   - **Fichier de dorure ou masque :** importez `dorure-masque-recto.pdf` ou `dorure-masque-recto-900dpi.png`.
    - **Calque séparé :** importez `dorure-calque-recto-600dpi.png`.
    - **Choix « texte / images / les deux » :** demandez un réglage manuel, ou importez le masque si l'option existe. La détection automatique dorerait trop d'éléments.
 5. Dans l'aperçu, vérifiez que **seuls le sceau et le logo** sont dorés.
