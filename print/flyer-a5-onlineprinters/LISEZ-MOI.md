@@ -26,7 +26,11 @@ Sur Onlineprinters, prendre **« Cartes postales avec dorure à chaud sélective
 
 - **Format des données :** 152 × 214 mm, soit le format final 148 × 210 mm plus 2 mm de fond perdu, comme demandé par Onlineprinters.
 - **Marge de sécurité :** textes et éléments importants à 4 mm minimum de la coupe. Ici, ils sont à 6 mm ou plus.
-- **Couleurs :** CMJN. Polices incorporées. Images à 300 dpi minimum, y compris les dégradés de fond, ce qui corrige l'alerte « résolution trop faible ».
+- **Couleurs :** CMJN.
+- **Impression :** chaque face est une seule image CMJN à 800 dpi.
+  - Il n'y a plus d'ombre ni de transparence vectorielle, ce qui évite l'alerte « résolution trop faible » d'Onlineprinters.
+  - Les textes restent nets à 800 dpi.
+- **Dorure :** vectorielle, posée par-dessus l'image.
 - **Dorure :**
   - **Éléments :** le sceau « Fait maison · Sur commande · Sur mesure » (32 mm) et le logo (monogramme et « L'instant Gourmand »).
   - **Traits :** 0,25 mm minimum, sauf aux toutes petites pointes. Les déliés du logo sont légèrement épaissis pour la dorure à chaud.
@@ -40,5 +44,6 @@ Sur Onlineprinters, prendre **« Cartes postales avec dorure à chaud sélective
 node source/build.mjs <dossier> op
 BLEED=2 SAVEBOX=<dossier>/box.json python3 source/finalize.py <dossier>/flyer-rgb.pdf <dossier>/print-cmyk.pdf
 BLEED=2 LOADBOX=<dossier>/box.json python3 source/finalize.py <dossier>/dorure-masque-rgb.pdf <dossier>/masque-gray.pdf gray
-python3 source/spot.py <dossier>/print-cmyk.pdf <dossier>/masque-gray.pdf carte-A5-dorure-onlineprinters.pdf
+python3 source/flatten.py <dossier>/print-cmyk.pdf <dossier>/print-flat.pdf
+python3 source/spot.py <dossier>/print-flat.pdf <dossier>/masque-gray.pdf carte-A5-dorure-onlineprinters.pdf
 ```
