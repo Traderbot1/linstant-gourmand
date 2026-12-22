@@ -7,4 +7,4 @@ for f in glob.glob(out+'/_tex/*-rgb.png'):
     a = np.asarray(a.resize(s, Image.LANCZOS)).astype(float); m = 1-np.asarray(m.resize(s, Image.LANCZOS)).astype(float)/255; g = np.array([236, 190, 104.])
     Image.fromarray((a*(1-m[..., None])+g*m[..., None]).clip(0, 255).astype('uint8')).save(f'{dst}/{k}.jpg', quality=88, subsampling=0)
     if m.max() > .5:
-        mr = np.zeros((*m.shape, 3)); mr[..., 1] = 185*(1-m)+70*m; mr[..., 2] = 255*m; Image.fromarray(mr.astype('uint8')).save(f'{dst}/{k}-mr.jpg', quality=88, subsampling=0)
+        mr = np.zeros((*m.shape, 3)); mr[..., 1] = 185*(1-m)+70*m; mr[..., 2] = 165*m; Image.fromarray(mr.astype('uint8')).save(f'{dst}/{k}-mr.jpg', quality=88, subsampling=0)

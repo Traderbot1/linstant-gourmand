@@ -78,7 +78,7 @@ function frame(){raf=0;const k=calm?1:.16;op+=(to-op)*k;rx+=(trx-rx)*k;ry+=(try_
  const a=Math.asin((b.H+1.5)/(b.L+5))*e,up=Math.sin(Math.PI*op)*b.L*.38;lid.rotation.z=-a;const L2=(b.L+5)/2;lid.position.set(e*(b.L/2+1+L2*Math.cos(a)),(1-e)*y+e*(b.H+1.5)/2+up,e*8);
  const w=S.clientWidth,h=S.clientHeight,asp=w/h,cx=e*b.L*.5,span=(b.L*1.36+16)*(1+e*.66),d=Math.max(span/asp,(b.L*.82+b.H)*(1+e*.12))/2/Math.tan(14*Math.PI/180)+b.L*.5;
  if(R.domElement.width!==Math.round(w*R.getPixelRatio())||R.domElement.height!==Math.round(h*R.getPixelRatio())){R.setSize(w,h,false)}cam.aspect=asp;cam.updateProjectionMatrix();
- const c=new T.Vector3(cx*Math.cos(ry),b.H/2,-cx*Math.sin(ry));root.rotation.y=ry;cam.position.set(c.x,c.y+d*Math.sin(rx),c.z+d*Math.cos(rx));cam.up.set(0,Math.abs(rx)>1.5?0:1,Math.abs(rx)>1.5?-Math.sign(rx):0);cam.lookAt(c);fill.position.copy(cam.position);fill.intensity=1+Math.max(0,-rx)*1.1;R.render(sc,cam);
+ const c=new T.Vector3(cx*Math.cos(ry),b.H/2,-cx*Math.sin(ry));root.rotation.y=ry;cam.position.set(c.x,c.y+d*Math.sin(rx),c.z+d*Math.cos(rx));cam.up.set(0,Math.abs(rx)>1.5?0:1,Math.abs(rx)>1.5?-Math.sign(rx):0);cam.lookAt(c);fill.position.copy(cam.position);fill.intensity=1.25+Math.max(0,-rx)*1.1;R.render(sc,cam);
  if(Math.abs(to-op)+Math.abs(trx-rx)+Math.abs(try_-ry)>.001)draw();else{op=to;rx=trx;ry=try_}}
 $('pick').innerHTML=B.map((b,i)=>`<button data-i="${i}">${b.n}</button>`).join('');$('views').innerHTML=Object.keys(V).map(v=>`<button data-v="${v}">${v}</button>`).join('');
 const mark=()=>{document.querySelectorAll('[data-i]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.i==cur));$('open').setAttribute('aria-pressed',!!to);$('open').textContent=to?'Fermer la boîte':'Ouvrir la boîte'};
