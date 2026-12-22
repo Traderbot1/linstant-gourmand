@@ -28,19 +28,21 @@ ul{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:
 </style></head><body>
 <header class="band top"><div class="in"><div><h1>Les boîtes de L’instant Gourmand</h1><p>Bordeaux mat, dorure à chaud, et une étoile à huit branches qui rappelle les zelliges tunisiens. Le message se découvre quand on soulève le couvercle.</p>
 <div class="row" id="pick"></div><div class="row"><button id="open" aria-pressed="false">Ouvrir la boîte</button></div><div class="row" id="views"></div><p class="hint">Faites glisser la boîte pour la tourner et voir toutes ses faces.</p></div>
-<div id="scene" tabindex="0" role="application" aria-label="Boîte en 3D, à tourner avec les flèches du clavier ou en glissant"><img id="ph" src="i/1-coffret-16-ferme.jpg" alt=""></div></div></header>
+<div id="scene" tabindex="0" role="application" aria-label="Boîte en 3D, à tourner avec les flèches du clavier ou en glissant"><img id="ph" alt=""></div></div></header>
 <main id="m"></main>
 <section class="band alt"><div class="in"><h2>Où les imprimer</h2><p class="sub">Prix hors taxes relevés en ligne en décembre 2026, à confirmer par devis.</p>
 <table class="stack"><thead><tr><th>Fournisseur</th><th>Ce qu’il propose</th><th>Minimum</th><th>Prix repéré</th><th>Notre avis</th></tr></thead><tbody id="t"></tbody></table></div></section>
 <section class="band"><div class="in"><h2>À valider avant l’impression</h2><ul id="v"></ul></div></section>
+<script src="images.js"></script>
 <script>{
-const $=i=>document.getElementById(i),B=window.BOXES=[
+const $=i=>document.getElementById(i),U=window.U=p=>(window.IMG||{})[p]||p,B=window.BOXES=[
 {n:'Coffret 16',t:'Coffret 16 pièces',id:'1-coffret-16-pieces',i:'in16',ih:20,L:200,H:50,d:'20 × 20 × 5 cm',p:'Seize mignardises en caissettes, quatre par quatre. C’est un format courant de la pâtisserie française. À l’ouverture : « Savourez l’instant ».',a:'1-coffret-16-ferme',b:'1-coffret-16-ouvert'},
 {n:'Coffret 9',t:'Coffret 9 pièces',id:'2-coffret-9-pieces',i:'in9',ih:20,L:150,H:50,d:'15 × 15 × 5 cm',p:'Neuf mignardises, pour un cadeau d’invité ou une découverte. Même design que le grand coffret.',a:'2-coffret-9-ferme',b:'2-coffret-9-ouvert'},
 {n:'Bento cake',t:'Box bento cake',id:'3-box-bento-cake',i:'inbento',ih:62,L:160,H:100,d:'16 × 16 × 10 cm',p:'Pour un bento cake de 10 à 12 cm de diamètre et de 9 cm de haut, décor compris. Le message « Petit gâteau, grand instant » reste visible boîte fermée.',a:'3-box-bento-fermee',b:'3-box-bento-ouverte'}];
 const FC=[['dessus','Dessus'],['dessous','Dessous'],['avant','Avant'],['arriere','Arrière'],['gauche','Côté gauche'],['droite','Côté droit']];
-const X=(b,i)=>`<section class="band ${i%2?'alt':''}"><div class="in"><h2>${b.t}</h2><p class="sub">${b.d}. ${b.p}</p><div class="duo"><img src="i/${b.a}.jpg" alt="${b.t}, vue principale" loading="lazy"><img src="i/${b.b}.jpg" alt="${b.t}, deuxième vue" loading="lazy"></div><h3 style="margin-top:28px">Toutes les faces</h3><div class="faces">${FC.map(([k,l])=>`<figure><img src="i/face-${b.id}-${k}.jpg" alt="${b.t}, ${l.toLowerCase()}" loading="lazy"><figcaption>${l}</figcaption></figure>`).join('')}</div></div></section>`;
+const X=(b,i)=>`<section class="band ${i%2?'alt':''}"><div class="in"><h2>${b.t}</h2><p class="sub">${b.d}. ${b.p}</p><div class="duo"><img src="${U(`i/${b.a}.jpg`)}" alt="${b.t}, vue principale" loading="lazy"><img src="${U(`i/${b.b}.jpg`)}" alt="${b.t}, deuxième vue" loading="lazy"></div><h3 style="margin-top:28px">Toutes les faces</h3><div class="faces">${FC.map(([k,l])=>`<figure><img src="${U(`i/face-${b.id}-${k}.jpg`)}" alt="${b.t}, ${l.toLowerCase()}" loading="lazy"><figcaption>${l}</figcaption></figure>`).join('')}</div></div></section>`;
 $('m').innerHTML=[...B,{t:'Fourreau et sticker doré',id:'4-fourreau-boite-standard',d:'Pour démarrer en petite quantité',p:'Le fourreau habille une boîte alimentaire blanche de 20 × 20 × 5 cm. Le sticker de 6 cm signe les grandes boîtes à gâteau ; il est montré ici en 8 cm avec un ruban.',a:'4-fourreau',b:'5-sticker-boite-gateau'}].map(X).join('');
+$('ph').src=U('i/1-coffret-16-ferme.jpg');
 const L=['Fournisseur','Propose','Minimum','Prix','Avis'];
 $('t').innerHTML=[['Boîte blanche et fourreau','Boîte alimentaire 20 × 20 × 5 du commerce, fourreau imprimé chez Realisaprint','50 boîtes blanches','Boîte 0,14 à 0,24 €, fourreau dès 0,28 € en grande quantité','Le meilleur départ : peu de stock, contact alimentaire déjà réglé.'],
 ['Realisaprint (France)','Boîte gâteau et coffrets sur mesure, carton alimentaire à contact direct, soft touch, dorure à chaud or','25','Dès 1,20 €, tarif exact avec un compte professionnel','Notre premier choix pour les coffrets imprimés.'],
@@ -64,7 +66,7 @@ sc.environment=new T.PMREMGenerator(R).fromScene(env,.03).texture;sc.environment
 const key=new T.DirectionalLight(0xfff1df,1.7);key.position.set(-260,520,330);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-420,right:420,top:420,bottom:-420,near:50,far:1200});key.shadow.radius=7;key.shadow.bias=-.0008;sc.add(key);
 const fill=new T.DirectionalLight(0xffffff,.9);sc.add(fill); // suit le regard : toutes les faces restent lisibles, même le dessous
 const ld=new T.TextureLoader(),tx={};
-const tex=(n,srgb=true)=>tx[n]??=(()=>{const t=ld.load(n,()=>draw());t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t})();
+const tex=(n,srgb=true)=>tx[n]??=(()=>{const t=ld.load(window.U(n),()=>draw());t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t})();
 const white=new T.MeshStandardMaterial({color:0xf6f1e8,roughness:.85}),edge={fond:new T.MeshStandardMaterial({color:0xf3e4cb,roughness:.7}),couvercle:new T.MeshStandardMaterial({color:0x4c1212,roughness:.65})};
 function panel(w,h,part,id,n,pos,rot,foil){const m=new T.MeshPhysicalMaterial({map:tex(`f/${id}-${part}-${n}.jpg`),roughness:.8,metalness:0,specularIntensity:.2});if(foil){m.metalnessMap=m.roughnessMap=tex(`f/${id}-${part}-${n}-mr.jpg`,false);m.metalness=m.roughness=1}
  const e=edge[part],g=new T.Mesh(new T.BoxGeometry(w,h,1),[e,e,e,e,m,white]);g.position.set(...pos);g.rotation.set(...rot);g.castShadow=g.receiveShadow=true;return g}
