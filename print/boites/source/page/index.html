@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boîtes L’instant Gourmand</title>
+<meta name="claude:search" content="Présentation d’une gamme de boîtes de pâtisserie bordeaux et or : on fait tourner chaque boîte en 3D avec le doigt, on l’ouvre, puis on voit les photos de toutes les faces, les dimensions, les imprimeurs et les points à valider. Aussi appelée maquette de packaging ou catalogue de coffrets.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Tenor+Sans&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf7ec,#1d0707);--ink:light-dark(#4c1212,#fbefdc);--soft:light-dark(#7a4a40,#d1b6a5);--line:light-dark(#e3c99a,#6a3a2c);--hi:light-dark(#f6e5cc,#3a1212);--gold:#d9b26a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Tenor Sans",Optima,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Italiana,Didot,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+p{margin:0;max-width:66ch}.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.top{background:#4c1212;color:#fbefdc;padding-bottom:clamp(24px,3vw,40px)}.top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(16px,3vw,48px);align-items:center}
+.top p{color:#e8cfae;margin-top:14px}
+#scene{position:relative;height:clamp(320px,46vw,560px);touch-action:pan-y;cursor:grab;border-radius:14px;background:radial-gradient(ellipse at 50% 42%,#f6e6cc,#d8ba93);user-select:none;overflow:hidden}#scene canvas{display:block;width:100%!important;height:100%!important}#scene img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:0}
+#scene:active{cursor:grabbing}#scene:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid #d9b26a;background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#d9b26a;color:#3a0c0c}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hint{font-size:14px;margin-top:10px!important}
+img{display:block;width:100%;height:auto;border-radius:10px}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.sub{color:var(--soft);margin-top:8px}
+.faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}.faces figure{margin:0;grid-column:span 3}.faces figure:nth-child(n+3){grid-column:span 3}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.alt{background:var(--hi)}table{border-collapse:collapse;width:100%;margin-top:22px;font-size:15px}th{text-align:left;font:400 19px Italiana,serif;padding:8px 12px 8px 0;border-bottom:1px solid var(--gold)}td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-family:Italiana,serif;font-size:19px;line-height:1.2}
+ul{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px}li{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:820px){.top .in,.duo,ul{grid-template-columns:minmax(0,1fr)}.top .in>div:first-child{display:contents}#scene{order:3}.top h1{order:1}.top .in p{order:2;margin:0}.row{order:4;margin:0}.top .in .hint{order:5}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:flow-root}.stack td:not(:first-child)::before{content:attr(data-l) " : ";color:var(--soft)}}
+@media(prefers-reduced-motion:reduce){.lid{transition:none}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="band top"><div class="in"><div><h1>Les boîtes de L’instant Gourmand</h1><p>Bordeaux mat, dorure à chaud, et une étoile à huit branches qui rappelle les zelliges tunisiens. Le message se découvre quand on soulève le couvercle.</p>
+<div class="row" id="pick"></div><div class="row"><button id="open" aria-pressed="false">Ouvrir la boîte</button></div><div class="row" id="views"></div><p class="hint">Faites glisser la boîte pour la tourner et voir toutes ses faces.</p></div>
+<div id="scene" tabindex="0" role="application" aria-label="Boîte en 3D, à tourner avec les flèches du clavier ou en glissant"><img id="ph" src="i/1-coffret-16-ferme.jpg" alt=""></div></div></header>
+<main id="m"></main>
+<section class="band alt"><div class="in"><h2>Où les imprimer</h2><p class="sub">Prix hors taxes relevés en ligne en décembre 2026, à confirmer par devis.</p>
+<table class="stack"><thead><tr><th>Fournisseur</th><th>Ce qu’il propose</th><th>Minimum</th><th>Prix repéré</th><th>Notre avis</th></tr></thead><tbody id="t"></tbody></table></div></section>
+<section class="band"><div class="in"><h2>À valider avant l’impression</h2><ul id="v"></ul></div></section>
+<script>{
+const $=i=>document.getElementById(i),B=window.BOXES=[
+{n:'Coffret 16',t:'Coffret 16 pièces',id:'1-coffret-16-pieces',i:'in16',ih:20,L:200,H:50,d:'20 × 20 × 5 cm',p:'Seize mignardises en caissettes, quatre par quatre. C’est un format courant de la pâtisserie française. À l’ouverture : « Savourez l’instant ».',a:'1-coffret-16-ferme',b:'1-coffret-16-ouvert'},
+{n:'Coffret 9',t:'Coffret 9 pièces',id:'2-coffret-9-pieces',i:'in9',ih:20,L:150,H:50,d:'15 × 15 × 5 cm',p:'Neuf mignardises, pour un cadeau d’invité ou une découverte. Même design que le grand coffret.',a:'2-coffret-9-ferme',b:'2-coffret-9-ouvert'},
+{n:'Bento cake',t:'Box bento cake',id:'3-box-bento-cake',i:'inbento',ih:62,L:160,H:100,d:'16 × 16 × 10 cm',p:'Pour un bento cake de 10 à 12 cm de diamètre et de 9 cm de haut, décor compris. Le message « Petit gâteau, grand instant » reste visible boîte fermée.',a:'3-box-bento-fermee',b:'3-box-bento-ouverte'}];
+const FC=[['dessus','Dessus'],['dessous','Dessous'],['avant','Avant'],['arriere','Arrière'],['gauche','Côté gauche'],['droite','Côté droit']];
+const X=(b,i)=>`<section class="band ${i%2?'alt':''}"><div class="in"><h2>${b.t}</h2><p class="sub">${b.d}. ${b.p}</p><div class="duo"><img src="i/${b.a}.jpg" alt="${b.t}, vue principale" loading="lazy"><img src="i/${b.b}.jpg" alt="${b.t}, deuxième vue" loading="lazy"></div><h3 style="margin-top:28px">Toutes les faces</h3><div class="faces">${FC.map(([k,l])=>`<figure><img src="i/face-${b.id}-${k}.jpg" alt="${b.t}, ${l.toLowerCase()}" loading="lazy"><figcaption>${l}</figcaption></figure>`).join('')}</div></div></section>`;
+$('m').innerHTML=[...B,{t:'Fourreau et sticker doré',id:'4-fourreau-boite-standard',d:'Pour démarrer en petite quantité',p:'Le fourreau habille une boîte alimentaire blanche de 20 × 20 × 5 cm. Le sticker de 6 cm signe les grandes boîtes à gâteau ; il est montré ici en 8 cm avec un ruban.',a:'4-fourreau',b:'5-sticker-boite-gateau'}].map(X).join('');
+const L=['Fournisseur','Propose','Minimum','Prix','Avis'];
+$('t').innerHTML=[['Boîte blanche et fourreau','Boîte alimentaire 20 × 20 × 5 du commerce, fourreau imprimé chez Realisaprint','50 boîtes blanches','Boîte 0,14 à 0,24 €, fourreau dès 0,28 € en grande quantité','Le meilleur départ : peu de stock, contact alimentaire déjà réglé.'],
+['Realisaprint (France)','Boîte gâteau et coffrets sur mesure, carton alimentaire à contact direct, soft touch, dorure à chaud or','25','Dès 1,20 €, tarif exact avec un compte professionnel','Notre premier choix pour les coffrets imprimés.'],
+['Arteca (Espagne)','Coffrets rigides sur mesure, couvercle et fond, marquage à chaud','100','1,79 € en 20 × 10 × 4 cm, hors impression','Le plus luxueux. Demander un devis et vérifier le contact alimentaire.'],
+['Saxoprint','Couvercle et fond sur mesure, carton 350 g','100','3 335 € les 1 000 en 20 × 20 × 5 cm, sans dorure','Dorure limitée aux traits de 1 mm : nos traits fins ne passent pas.'],
+['Vistaprint','Cubes alimentaires de 3,4 à 7 cm, boîtes coulissantes jusqu’à 16 × 16 × 3 ou 15 × 15 × 8 cm','5 ou 25','Non relevé','Pas de 20 × 20 et pas de dorure proposée. À garder pour les stickers.'],
+['Alibaba, AliExpress','Coffrets rigides dorés','300 à 500, parfois 100','1,40 à 3,50 $, hors transport et taxes','Seulement à partir de 500 boîtes, avec échantillon et certificat alimentaire européen.']].map(r=>`<tr>${r.map((c,i)=>`<td data-l="${L[i]}">${c}</td>`).join('')}</tr>`).join('');
+$('v').innerHTML=[['Le design','Couleurs, étoile, motif zellige et textes des côtés.'],['Les messages','« Savourez l’instant », « Petit gâteau, grand instant », « Merci, et belle dégustation ».'],['Les dimensions','Mesurer les vraies caissettes et la hauteur des bento cakes décorés.'],['Les quantités','Le nombre de coffrets par mois décide entre le fourreau et la boîte complète.'],['Le dessous','Les lignes date, conservation et allergènes, à remplir à la main.'],['Le tri','Le logo Triman et la consigne de tri iront dans l’espace libre du dessous. Ils sont obligatoires en France.'],['Le contact alimentaire','Demander à l’imprimeur la déclaration de conformité au règlement CE 1935/2004.'],['Un exemplaire test','Toujours commander un échantillon avant la série.']].map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('');
+}</script>
+<script type="module">
+import * as T from './three.module.min.js';
+const $=i=>document.getElementById(i),S=$('scene'),B=window.BOXES;
+const V={'Trois quarts':[.52,-.56],Dessus:[1.57,0],Avant:[.1,0],Arrière:[.1,Math.PI],Gauche:[.1,1.57],Droite:[.1,-1.57],Dessous:[-1.57,0]};
+let cur=0,op=0,to=0,rx=.52,ry=-.56,trx=rx,try_=ry,box,lid,raf=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;S.append(R.domElement);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,10,4000),root=new T.Group();sc.add(root);
+// studio : panneaux lumineux pour les reflets de la dorure
+const env=new T.Scene();env.background=new T.Color(0x8d7a66);[[0,900,200,900,300,3.2],[-800,300,500,300,700,2.4],[800,200,600,260,600,1.5],[0,200,-900,900,200,1.4],[0,-700,0,700,700,.5]].forEach(([x,y,z,w,h,p])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(1,.95,.86).multiplyScalar(p*3.2),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)});
+sc.environment=new T.PMREMGenerator(R).fromScene(env,.03).texture;sc.environmentIntensity=.62;
+const key=new T.DirectionalLight(0xfff1df,1.7);key.position.set(-260,520,330);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-420,right:420,top:420,bottom:-420,near:50,far:1200});key.shadow.radius=7;key.shadow.bias=-.0008;sc.add(key);
+const fill=new T.DirectionalLight(0xffffff,.9);sc.add(fill); // suit le regard : toutes les faces restent lisibles, même le dessous
+const ld=new T.TextureLoader(),tx={};
+const tex=(n,srgb=true)=>tx[n]??=(()=>{const t=ld.load(n,()=>draw());t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t})();
+const white=new T.MeshStandardMaterial({color:0xf6f1e8,roughness:.85}),edge={fond:new T.MeshStandardMaterial({color:0xf3e4cb,roughness:.7}),couvercle:new T.MeshStandardMaterial({color:0x4c1212,roughness:.65})};
+function panel(w,h,part,id,n,pos,rot,foil){const m=new T.MeshPhysicalMaterial({map:tex(`f/${id}-${part}-${n}.jpg`),roughness:.8,metalness:0,specularIntensity:.2});if(foil){m.metalnessMap=m.roughnessMap=tex(`f/${id}-${part}-${n}-mr.jpg`,false);m.metalness=m.roughness=1}
+ const e=edge[part],g=new T.Mesh(new T.BoxGeometry(w,h,1),[e,e,e,e,m,white]);g.position.set(...pos);g.rotation.set(...rot);g.castShadow=g.receiveShadow=true;return g}
+function tray(L,H,part,id){const G=new T.Group(),r=L/2-.5,P=Math.PI;G.add(panel(L,H,part,id,'avant',[0,H/2,r],[0,0,0]),panel(L,H,part,id,'arriere',[0,H/2,-r],[0,P,0]),panel(L-2,H,part,id,'droite',[r,H/2,0],[0,P/2,0]),panel(L-2,H,part,id,'gauche',[-r,H/2,0],[0,-P/2,0]));
+ G.add(part=='couvercle'?panel(L,L,part,id,'dessus',[0,H-.5,0],[-P/2,0,0],true):panel(L,L,part,id,'dessous',[0,.5,0],[P/2,0,0]));return G}
+function build(){root.clear();const b=B[cur];box=new T.Group();box.add(tray(b.L+2,b.H+1,'fond',b.id));const c=new T.Mesh(new T.PlaneGeometry(b.L-.5,b.L-.5),new T.MeshStandardMaterial({map:tex(`f/${b.i}.jpg`),roughness:.8}));c.rotation.x=-Math.PI/2;c.position.y=b.ih;c.receiveShadow=true;box.add(c);
+ lid=tray(b.L+5,35,'couvercle',b.id);box.add(lid);const f=new T.Mesh(new T.PlaneGeometry(1600,1600),new T.ShadowMaterial({opacity:.24}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;f.position.y=-.4;box.add(f);root.add(box);draw()}
+function draw(){if(!raf)raf=requestAnimationFrame(frame)}
+function frame(){raf=0;const k=calm?1:.16;op+=(to-op)*k;rx+=(trx-rx)*k;ry+=(try_-ry)*k;const b=B[cur],e=op*op*(3-2*op),y=b.H+2.2-35;
+ // couvercle : se soulève puis se pose en appui sur le bord droit
+ const a=Math.asin((b.H+1.5)/(b.L+5))*e,up=Math.sin(Math.PI*op)*b.L*.38;lid.rotation.z=-a;const L2=(b.L+5)/2;lid.position.set(e*(b.L/2+1+L2*Math.cos(a)),(1-e)*y+e*(b.H+1.5)/2+up,e*8);
+ const w=S.clientWidth,h=S.clientHeight,asp=w/h,cx=e*b.L*.5,span=(b.L*1.36+16)*(1+e*.66),d=Math.max(span/asp,(b.L*.82+b.H)*(1+e*.12))/2/Math.tan(14*Math.PI/180)+b.L*.5;
+ if(R.domElement.width!==Math.round(w*R.getPixelRatio())||R.domElement.height!==Math.round(h*R.getPixelRatio())){R.setSize(w,h,false)}cam.aspect=asp;cam.updateProjectionMatrix();
+ const c=new T.Vector3(cx*Math.cos(ry),b.H/2,-cx*Math.sin(ry));root.rotation.y=ry;cam.position.set(c.x,c.y+d*Math.sin(rx),c.z+d*Math.cos(rx));cam.up.set(0,Math.abs(rx)>1.5?0:1,Math.abs(rx)>1.5?-Math.sign(rx):0);cam.lookAt(c);fill.position.copy(cam.position);fill.intensity=1+Math.max(0,-rx)*1.1;R.render(sc,cam);
+ if(Math.abs(to-op)+Math.abs(trx-rx)+Math.abs(try_-ry)>.001)draw();else{op=to;rx=trx;ry=try_}}
+$('pick').innerHTML=B.map((b,i)=>`<button data-i="${i}">${b.n}</button>`).join('');$('views').innerHTML=Object.keys(V).map(v=>`<button data-v="${v}">${v}</button>`).join('');
+const mark=()=>{document.querySelectorAll('[data-i]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.i==cur));$('open').setAttribute('aria-pressed',!!to);$('open').textContent=to?'Fermer la boîte':'Ouvrir la boîte'};
+$('pick').onclick=e=>{const i=e.target.dataset.i;if(i){cur=+i;build();mark()}};
+$('views').onclick=e=>{const v=e.target.dataset.v;if(v){const n=V[v][1],t=2*Math.PI;try_=n+Math.round((ry-n)/t)*t;trx=V[v][0];draw()}};
+$('open').onclick=()=>{to=to?0:1;if(to&&trx<.6)trx=.72;draw();mark()};
+const lim=v=>Math.max(-1.57,Math.min(1.57,v));let g=null;
+S.onpointerdown=e=>{g=[e.clientX,e.clientY];S.setPointerCapture(e.pointerId)};S.onpointermove=e=>{if(!g)return;try_+=(e.clientX-g[0])*.009;trx=lim(trx+(e.clientY-g[1])*.009);g=[e.clientX,e.clientY];draw()};S.onpointerup=S.onpointercancel=()=>g=null;
+S.onkeydown=e=>{const k={ArrowLeft:[0,-.25],ArrowRight:[0,.25],ArrowUp:[.25,0],ArrowDown:[-.25,0]}[e.key];if(k){e.preventDefault();trx=lim(trx+k[0]);try_+=k[1];draw()}};
+const ro=new ResizeObserver(draw);ro.observe(S);build();mark();$('ph').remove();
+</script></body></html>
